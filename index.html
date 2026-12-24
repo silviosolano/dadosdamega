@@ -6,7 +6,7 @@
 <script>try{const t=localStorage.getItem('ms-tema');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#10241b,#e9f4ee);--mut:light-dark(#4d6258,#a3b8ad);--line:light-dark(#cfdfd6,#294237);--verde:light-dark(#a8dfc1,#07402b);--vt:light-dark(#0b2e20,#fff);--vl:light-dark(#0b2e2066,#ffffff66);--vp:light-dark(#2b5a45,#d5e8de);--lo:light-dark(#e4f2ea,#173527);--hi:light-dark(#0b6b45,#62dca6);--tlo:light-dark(#10241b,#fff);--thi:light-dark(#fff,#06251a);--bar:light-dark(#16825a,#3fbf89);--caneta:#2342c4;--link:light-dark(#2342c4,#a9b9ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#10241b,#e9f4ee);--mut:light-dark(#4d6258,#a3b8ad);--line:light-dark(#cfdfd6,#294237);--topo:light-dark(#dadada,#07402b);--papel:light-dark(#fbfdfb,#10241b);--cel:light-dark(#fff,#173527);--celt:light-dark(#0b5a3a,#dff2e8);--cell:light-dark(#6fae91,#3d6b56);--vt:light-dark(#0b2e20,#fff);--vl:light-dark(#0b2e2066,#ffffff66);--vp:light-dark(#2b5a45,#d5e8de);--lo:light-dark(#e4f2ea,#173527);--hi:light-dark(#0b6b45,#62dca6);--tlo:light-dark(#10241b,#fff);--thi:light-dark(#fff,#06251a);--bar:light-dark(#16825a,#3fbf89);--caneta:light-dark(#2342c4,#3d5cf0);--link:light-dark(#2342c4,#a9b9ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
@@ -19,15 +19,15 @@ button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--lin
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.topo{background:var(--verde);color:var(--vt)}.topo :focus-visible{outline-color:var(--vt)}
+.topo{background:var(--topo);color:var(--vt)}.topo :focus-visible{outline-color:var(--vt)}
 .topo .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .nome{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto clamp(20px,2.6vw,34px);padding-bottom:14px;border-bottom:1px solid var(--vl);font-size:24px;line-height:1.2;font-weight:800}.nome button{flex:none;width:44px;padding:0;display:grid;place-items:center}.nome svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.topo button.t,.topo input{background:transparent;border-color:var(--vl);color:var(--vt)}.topo input::placeholder{color:var(--vp);opacity:1}
-.papel{background:#fbfdfb;color:#0b5a3a;border-radius:6px;padding:clamp(14px,2vw,24px);box-shadow:0 18px 0 -8px #0003}
+.papel{background:var(--papel);color:var(--celt);border-radius:6px;padding:clamp(14px,2vw,24px);box-shadow:0 18px 0 -8px #0003}
 .papel .cab{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:12px}
 .vol{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
-.vol button{padding:0;border:1px solid #6fae91;border-radius:4px;background:#fff;color:#0b5a3a;font-variant-numeric:tabular-nums}
+.vol button{padding:0;border:1px solid var(--cell);border-radius:4px;background:var(--cel);color:var(--celt);font-variant-numeric:tabular-nums}
 .vol button[aria-pressed=true]{color:#fff;background:var(--caneta);border-color:var(--caneta)}
-.papel :focus-visible{outline-color:var(--caneta)}
+.papel .row button{background:var(--cel);border-color:var(--cell)}.papel :focus-visible{outline-color:var(--link)}
 #veredito{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;margin-top:22px}
 .placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0;border-block:1px solid var(--vl);padding:14px 0}
 .placar b{display:block;font-size:34px;line-height:1.1}
@@ -63,7 +63,7 @@ footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size
 <div class="papel">
 <div class="cab"><span id="marc"></span><span id="custo"></span></div>
 <div class="vol" id="vol"></div>
-<div class="row" style="margin-top:14px"><button id="limpar" style="background:#fff;border-color:#6fae91">Limpar</button><button id="surpresa" style="background:#fff;border-color:#6fae91">Surpresinha</button><button id="salvar" style="background:#fff;border-color:#6fae91">Salvar jogo</button></div>
+<div class="row" style="margin-top:14px"><button id="limpar">Limpar</button><button id="surpresa">Surpresinha</button><button id="salvar">Salvar jogo</button></div>
 </div></div></header>
 
 <section class="band" id="premios"><div class="in">
