@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0c1a14;--ink:#e9f4ee;--mut:#a3b8ad;--line:#294237;--topo:#07402b;--papel:#10241b;--cel:#173527;--celt:#dff2e8;--cell:#3d6b56;--vt:#fff;--vl:#ffffff66;--lo:#173527;--hi:#62dca6;--tlo:#fff;--thi:#06251a;--bar:#3fbf89;--caneta:#465eff;--link:#465eff}
+:root{color-scheme:dark;--bg:#0c1a14;--ink:#e9f4ee;--mut:#a3b8ad;--line:#294237;--topo:#07402b;--papel:#10241b;--cel:#173527;--celt:#dff2e8;--cell:#3d6b56;--vt:#fff;--vl:#ffffff66;--n0:#10241b;--n1:#143d2b;--n2:#18553b;--n3:#1b6d4b;--n4:#1e855b;--bar:#3fbf89;--caneta:#465eff;--link:#465eff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.topo{padding:round(clamp(28px,4vw,60px),1px) round(max(5vw,16px),1px)}.in{max-width:1240px;margin:auto}
@@ -32,7 +32,8 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-bottom:1px solid var(--line);padding-bottom:28px}
 .nums b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.15}
 .mapa{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
-.mapa button{border:0;padding:6px 0;border-radius:6px;line-height:1.2;min-height:56px;font-weight:400;font-size:14px}.mapa b{display:block;font-size:17px}
+.mapa button{color:#fff;border:1px solid transparent;padding:6px 0;border-radius:6px;line-height:1.2;min-height:56px;font-weight:400;font-size:14px}.mapa b{display:block;font-size:17px}
+.mapa .n0{border-color:var(--line)}
 .mapa button[aria-pressed=true]{outline:3px solid var(--link);outline-offset:1px}
 .duas{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:22px}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:36px}
@@ -124,7 +125,7 @@ function freq(){
  $('tfreq').textContent=lid.length==1?`A dezena ${p2(lid[0])} é a que mais saiu: ${nf(ma)} vezes`:`${lid.length>4?lid.length+' dezenas':'As dezenas '+lid.map(p2).join(', ').replace(/, (\d+)$/,' e $1')} lideram, com ${nf(ma)} ${ma==1?'saída':'saídas'} cada`;
  $('sfreq').textContent=`${nf(L.length)} concursos, de ${dt(L[0].d)} a ${dt(L.at(-1).d)}. Em média, cada dezena saiu ${nf(Math.round(L.length)/10)} vezes. Toque numa dezena para ver os detalhes.`;
  $('per').innerHTML=PER.map(([k,n])=>`<button data-p="${k}" aria-pressed="${S.per==k}">${n}</button>`).join('');
- $('mapa').innerHTML=N.map(n=>{const t=ma>mi?(f[n]-mi)/(ma-mi)*100:0;return`<button data-n="${n}" aria-pressed="${S.num==n}" aria-label="Dezena ${n}: ${f[n]} vezes" style="background:color-mix(in oklab,var(--hi) ${t.toFixed()}%,var(--lo));color:var(${t>58?'--thi':'--tlo'})"><b>${p2(n)}</b>${nf(f[n])}</button>`}).join('');
+ $('mapa').innerHTML=N.map(n=>{const t=ma>mi?Math.min(4,Math.floor((f[n]-mi)/(ma-mi)*5)):0;return`<button class="n${t}" data-n="${n}" aria-pressed="${S.num==n}" aria-label="Dezena ${n}: ${f[n]} vezes" style="background:var(--n${t})"><b>${p2(n)}</b>${nf(f[n])}</button>`}).join('');
  const bars=(l,v,t)=>{const m=Math.max(1,...l.map(v));return l.slice(0,8).map(n=>`<div class="b"><b>${p2(n)}</b><span><i style="width:${v(n)/m*100}%"></i></span><span>${t(v(n))}</span></div>`).join('')};
  $('mais').innerHTML=bars(top,n=>f[n],x=>nf(x)+(x==1?' vez':' vezes'));$('menos').innerHTML=bars(low,n=>f[n],x=>nf(x)+(x==1?' vez':' vezes'));
  $('atraso').innerHTML=bars(at,n=>ult-u[n],x=>nf(x)+(x==1?' conc.':' conc.'));
