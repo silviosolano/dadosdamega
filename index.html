@@ -32,7 +32,8 @@ button[aria-pressed=true]{background:var(--caneta);color:#fff;border-color:var(-
 h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topo{background:var(--papel);color:var(--vt)}.marca{background:var(--n4);color:var(--vt);padding-block:clamp(18px,2.2vw,30px)}.topo :focus-visible{outline-color:var(--vt)}
-.topo .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.topo .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px clamp(24px,4vw,56px);align-items:start}.papel{grid-column:2;grid-row:1/3}
+.premios h2,#veredito{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800}.premios>.row:not(:empty),.premios>button{margin-top:14px}.premios td,.premios th{padding:8px 7px 8px 0;font-size:14px}.premios table{margin-top:10px}.premios .dz{letter-spacing:0}.premios .dz mark{padding:1px 2px}.premios :is(td,th):last-child{padding-right:0}@container(min-width:41.5em){.premios .dz{white-space:nowrap}}
 .nome{display:flex;align-items:center;gap:.24em;max-width:1240px;margin:auto;font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:800}.nome img{flex:none;width:1.16em;height:1.16em;width:round(1.16em,2px);height:round(1.16em,2px)}
 .papel{background:var(--bg);color:var(--celt);border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2vw,24px)}
 .papel .cab{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:12px}
@@ -40,8 +41,8 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .vol button{padding:0;border:1px solid var(--cell);border-radius:4px;background:var(--cel);color:var(--celt);font-variant-numeric:tabular-nums}
 .vol button[aria-pressed=true]{color:#fff;background:var(--caneta);border-color:var(--caneta)}
 .papel .row svg,#flimpar svg{width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.papel .row button,#flimpar{display:inline-flex;align-items:center;gap:8px}.papel .row button{background:var(--cel);border-color:var(--cell)}.papel :focus-visible{outline-color:var(--link)}
-#veredito{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;margin-top:22px}
-#erro:not(:empty){margin-top:12px}.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0;border-block:1px solid var(--vl);padding:14px 0}
+#veredito{margin-top:22px}
+#erro:not(:empty){margin-top:12px}.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;border-block:1px solid var(--vl);padding:14px 0}
 .placar{font-size:14px}.placar b{display:block;font-size:26px;line-height:1.15}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-bottom:1px solid var(--line);padding-bottom:28px}
 .nums b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.15}
@@ -53,7 +54,7 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:36px}
 .b{display:grid;grid-template-columns:34px 1fr 92px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;padding:4px 0}
 #mais .b,#menos .b{grid-template-columns:26px 1fr 142px}.b i{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0}.b>span:last-child{text-align:right;white-space:nowrap}
-.alt{background:#10241b}
+.alt{background:#10241b}#dezenas{border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
 .dz{font-weight:600;letter-spacing:.02em}.dz mark{background:var(--caneta);color:#fff;border-radius:4px;padding:1px 4px}
@@ -63,9 +64,11 @@ footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size
 .filtros fieldset{border:0;margin:0;padding:0}.filtros legend{padding:0;margin-bottom:6px}.filtros label,.filtros legend{font-weight:600}.filtros label :is(input,select){display:block;width:100%;margin-top:6px;font-weight:400}
 .data{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px}.data label{font-size:14px;font-weight:400;color:var(--mut)}.data select{padding:0 4px;font-size:16px;color:var(--ink)}.filtros .on{border-color:var(--caneta);box-shadow:inset 0 0 0 1px var(--caneta)}
 button:disabled{opacity:.45;cursor:default}
-@media(max-width:860px){.topo .in,.duas,.tres{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.topo .in,.duas,.tres{grid-template-columns:minmax(0,1fr)}.papel{grid-area:auto}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.vol,.mapa{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
+/* as tabelas viram fichas quando a coluna é estreita; os em seguem a fonte de cada bloco, por isso #acertos (12px) aguenta uma coluna menor */
+#lista,#acertos{container-type:inline-size}#acertos{font-size:12px}#acertos p{font-size:16px}
+@container(max-width:36em){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
 </style></head><body>
 <header><div class="band marca"><div class="nome">
 <!-- Trevo em PNG: como SVG, a placa de vídeo o desenhava com só 3 tons de borda e ele ficava serrilhado. -->
@@ -82,13 +85,13 @@ button:disabled{opacity:.45;cursor:default}
 <div class="vol" id="vol"></div>
 <div class="row" style="margin-top:14px"><button id="limpar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></svg>Limpar</button><button id="surpresa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h17v4.5h-17zM5 12.5h14V21H5zM12 8v13M12 8C9 8 7 7 7 5s3.5-2.5 5 3c1.5-5.5 5-5 5-3s-2 3-5 3"/></svg>Surpresinha</button><button id="salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12.5L20 7.5V20H4zM8 4v5h7V4M7.5 20v-6.5h9V20"/></svg>Salvar jogo</button></div>
 <p id="erro" role="alert"></p>
-</div></div></div></header>
-
-<section class="band" id="premios"><div class="in">
+</div>
+<div class="premios">
 <h2>Concursos em que este jogo faria quadra ou mais</h2>
-<div id="salvos" class="row" style="margin-top:14px"></div>
+<div id="salvos" class="row"></div>
 <div id="acertos"></div>
-</div></section>
+<button id="maisacertos" hidden>Ver mais</button>
+</div></div></div></header>
 
 <section class="band alt" id="dezenas"><div class="in">
 <h2 id="tfreq">Números quentes e frios</h2>
@@ -117,10 +120,10 @@ button:disabled{opacity:.45;cursor:default}
 <script>{
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0'),nf=n=>n.toLocaleString('pt-BR'),
 rs=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
-dt=s=>s.split('-').reverse().join('/'),
+MES='jan fev mar abr mai jun jul ago set out nov dez'.split(' '),dt=s=>{const [a,m,d]=s.split('-');return`${d}/${MES[m-1]}/${a}`},
 ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
 comb=n=>{let r=1;for(let i=0;i<6;i++)r=r*(n-i)/(i+1);return Math.round(r)};
-let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',n:5},salvos=[];
+let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',n:5,na:5},salvos=[];
 const PER=[['0','Toda a história'],['500','Últimos 500'],['100','Últimos 100'],['50','Últimos 50'],['10','Últimos 10'],['v','Mega da Virada']];
 const dz=(a,m=[])=>a.map(x=>m.includes(x)?`<mark>${p2(x)}</mark>`:p2(x)).join(' ');
 const tab=(cab,l)=>`<table class="stack"><thead><tr>${cab.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${l.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${cab[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -133,7 +136,8 @@ function jogo(){
  const c=k=>h.filter(x=>x[1]==k).length;
  $('placar').innerHTML=[[6,'sena'],[5,'quina'],[4,'quadra']].map(([k,n])=>`<div><b>${ok?nf(c(k)):'–'}</b>${ok&&c(k)!=1?n+'s':n}</div>`).join('');
  $('veredito').textContent=!ok?`Falta marcar ${6-s.length} ${s.length==5?'dezena':'dezenas'}.`:c(6)?`Sim! A sena saiu no concurso ${h.filter(x=>x[1]==6).map(x=>`${nf(x[0].c)}, em ${dt(x[0].d)}`).join(' e ')}.`:h.length?`Nunca deu a sena. O mais perto foi ${h[0][1]==5?'uma quina':'uma quadra'}.`:'Nunca deu sena, quina nem quadra.';
- $('acertos').innerHTML=!ok?'<p class="mut" style="margin-top:14px">Marque pelo menos 6 dezenas no volante.</p>':h.length?tab(['Concurso','Data','Dezenas','Acertos','Prêmio por ganhador'],h.slice(0,50).map(([d,k])=>[nf(d.c),dt(d.d),`<span class="dz">${dz(d.z,s)}</span>`,{6:'Sena',5:'Quina',4:'Quadra'}[k],d.p[6-k]?rs(d.p[6-k]):'Sem ganhador'])) + (h.length>50?`<p class="mut" style="margin-top:12px">Mostrando 50 de ${nf(h.length)}.</p>`:''):'<p class="mut" style="margin-top:14px">Nenhum concurso até hoje.</p>';
+ $('acertos').innerHTML=!ok?'<p class="mut" style="margin-top:8px">Marque pelo menos 6 dezenas no volante.</p>':h.length?tab(['Concurso','Data','Dezenas','Acertos','Prêmio'],h.slice(0,S.na).map(([d,k])=>[nf(d.c),dt(d.d),`<span class="dz">${dz(d.z,s)}</span>`,{6:'Sena',5:'Quina',4:'Quadra'}[k],d.p[6-k]?rs(d.p[6-k]):'Sem ganhador'])):'<p class="mut" style="margin-top:8px">Nenhum concurso até hoje.</p>';
+ $('maisacertos').hidden=!ok||h.length<=S.na;
  $('salvos').innerHTML=salvos.map((g,i)=>`<span class="row" style="gap:0"><button data-g="${i}">${dz(g)}</button><button data-x="${i}" aria-label="Apagar jogo ${dz(g)}">×</button></span>`).join('');
 }
 function freq(){
@@ -170,9 +174,10 @@ function nums(){
  $('intro').textContent=`Marque suas dezenas no volante. O jogo é comparado com os ${nf(D.length)} concursos realizados desde ${D[0].d.slice(0,4)}.`;
  $('fonte').textContent=`Dados até o concurso ${nf(u.c)}, de ${dt(u.d)}.`;
 }
-const muda=s=>{S.sel=s.sort((a,b)=>a-b);$('erro').textContent='';jogo()};
+const muda=s=>{S.sel=s.sort((a,b)=>a-b);S.na=5;$('erro').textContent='';jogo()};
 $('vol').innerHTML=[...Array(60)].map((_,i)=>`<button data-n="${i+1}" aria-pressed="false">${p2(i+1)}</button>`).join('');
 $('vol').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;if(S.sel.includes(n))muda(S.sel.filter(x=>x!=n));else if(S.sel.length<20)muda([...S.sel,n]);else $('erro').textContent='O máximo é 20 dezenas.'};
+$('maisacertos').onclick=()=>{S.na+=10;jogo()};
 $('limpar').onclick=()=>muda([]);
 $('surpresa').onclick=()=>{const s=new Set;while(s.size<6)s.add(1+Math.floor(Math.random()*60));muda([...s])};
 $('salvar').onclick=()=>{if(S.sel.length<6){$('erro').textContent='Marque pelo menos 6 dezenas para salvar.';return}if(!salvos.some(g=>g.join()==S.sel.join()))salvos.push([...S.sel]);gravar('ms-salvos',salvos);jogo()};
@@ -187,7 +192,7 @@ $('flimpar').onclick=()=>{CAMPOS.forEach(k=>S[k]='');S.n=5;lista();$('qtd').focu
 $('mostrar').onclick=()=>{S.n+=10;lista()};
 const quando=async()=>{try{
  const r=await fetch('atualizado.txt',{cache:'no-cache'}),m=r.ok&&(await r.text()).match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/);
- if(m)$('atualizado').textContent=`Painel atualizado em ${m[3]}/${'jan fev mar abr mai jun jul ago set out nov dez'.split(' ')[m[2]-1]}/${m[1]} às ${m[4]}`;
+ if(m)$('atualizado').textContent=`Painel atualizado em ${dt(m.slice(1,4).join('-'))} às ${m[4]}`;
 }catch{}};quando();
 const hot=self.claude?.hot;hot?.snapshot(()=>({...S}));
 const boot=async ant=>{
