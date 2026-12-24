@@ -3,7 +3,7 @@ rs=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
 MES='jan fev mar abr mai jun jul ago set out nov dez'.split(' '),dt=s=>{const [a,m,d]=s.split('-');return`${d}/${MES[m-1]}/${a}`},
 ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
 comb=n=>{let r=1;for(let i=0;i<6;i++)r=r*(n-i)/(i+1);return Math.round(r)};
-let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',n:5,na:5,uf:false},salvos=[];
+let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',n:5,na:5,uf:false,est:null},salvos=[];
 const RAIZ=document.body.dataset.raiz;
 const PER=[['0','Toda a história'],['500','Últimos 500'],['100','Últimos 100'],['50','Últimos 50'],['10','Últimos 10'],['v','Mega da Virada']];
 const dz=(a,m=[])=>a.map(x=>m.includes(x)?`<mark>${p2(x)}</mark>`:p2(x)).join(' ');
@@ -51,17 +51,28 @@ function nums(){
  $('nums').innerHTML=[[nf(u.c),`último concurso, em ${dt(u.d)}:<br><span style="white-space:nowrap">${dz(u.z)}</span>`],[nf(Math.round((1-g.length/D.length)*1000)/10)+'%','dos concursos acumularam'],['R$ '+nf(Math.round(m.p[0]/1e5)/10)+' mi',`maior prêmio para um ganhador, no concurso ${nf(m.c)}`],[nf(tot),`apostas já ganharam a sena desde ${D[0].d.slice(0,4)}`]].map(([b,t])=>`<div><b>${b}</b><span class="mut">${t}</span></div>`).join('');
 }
 const REG={Norte:{AC:'Acre',AM:'Amazonas',AP:'Amapá',PA:'Pará',RO:'Rondônia',RR:'Roraima',TO:'Tocantins'},Nordeste:{AL:'Alagoas',BA:'Bahia',CE:'Ceará',MA:'Maranhão',PB:'Paraíba',PE:'Pernambuco',PI:'Piauí',RN:'Rio Grande do Norte',SE:'Sergipe'},'Centro-Oeste':{DF:'Distrito Federal',GO:'Goiás',MS:'Mato Grosso do Sul',MT:'Mato Grosso'},Sudeste:{ES:'Espírito Santo',MG:'Minas Gerais',RJ:'Rio de Janeiro',SP:'São Paulo'},Sul:{PR:'Paraná',RS:'Rio Grande do Sul',SC:'Santa Catarina'}};
+// Faixas do mapa: iguais entre si deixariam quase todos no mesmo tom, porque São Paulo está muito à frente.
+const FAIXAS=[[0,'0 a 5'],[6,'6 a 15'],[16,'16 a 30'],[31,'31 a 99'],[100,'100 ou mais']],tom=n=>FAIXAS.findLastIndex(f=>n>=f[0]);
+function mapa(U,M,tot,din){
+ S.est??=U[0][3];
+ $('legenda').innerHTML='Apostas ganhadoras: '+FAIXAS.map((f,i)=>`<span><i style="background:var(--n${i})"></i>${f[1]}</span>`).join('');
+ const por=Object.fromEntries(U.map(x=>[x[3],x]));
+ $('brasil').querySelectorAll('[data-uf]').forEach(g=>{const [nome,n]=por[g.dataset.uf];g.setAttribute('aria-label',`${nome}: ${nf(n)} ${n==1?'aposta ganhadora':'apostas ganhadoras'}`);g.setAttribute('aria-pressed',g.dataset.uf==S.est);const p=g.querySelector('path');p.style.fill=`var(--n${tom(n)})`;if(g.dataset.uf==S.est)$('contorno').setAttribute('d',p.getAttribute('d'))});
+ const [nome,n,v,k]=por[S.est],m=M[k];
+ $('fichauf').innerHTML=`<h3>${nome}</h3><dl><dt>Região</dt><dd>${Object.keys(REG).find(r=>REG[r][k])}</dd><dt>Apostas ganhadoras</dt><dd>${nf(n)}</dd><dt>Do total do país</dt><dd>${(n/tot*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}%</dd><dt>Posição</dt><dd>${U.filter(x=>x[1]>n).length+1}ª de 27</dd><dt>Total em prêmios</dt><dd>${din(v)}</dd>${m?`<dt>Maior prêmio</dt><dd>${din(m.m.p[0])}, em ${m.m.d.slice(0,4)}</dd><dt>Última vez</dt><dd>${dt(m.u.d)}, concurso ${nf(m.u.c)}</dd>`:''}</dl>${m?'':'<p class="mut">Nenhuma aposta deste estado ganhou a sena até hoje.</p>'}`;
+}
 function estados(){
- const T={},add=(k,n,v)=>{const t=T[k]??=[0,0];t[0]+=n;t[1]+=v},q=k=>T[k]||[0,0];let tot=0;
- D.forEach(d=>{if(!d.g)return;tot+=d.g;let r=d.g;for(const [k,n] of d.u){add(k,n,n*d.p[0]);r-=n}if(r>0)add('?',r,r*d.p[0])});
+ const T={},M={},add=(k,n,v,d)=>{const t=T[k]??=[0,0];t[0]+=n;t[1]+=v;if(d){const m=M[k]??={u:d,m:d};m.u=d;if(d.p[0]>m.m.p[0])m.m=d}},q=k=>T[k]||[0,0];let tot=0;
+ D.forEach(d=>{if(!d.g)return;tot+=d.g;let r=d.g;for(const [k,n] of d.u){add(k,n,n*d.p[0],d);r-=n}if(r>0)add('?',r,r*d.p[0])});
  const ord=l=>l.sort((a,b)=>b[1]-a[1]||b[2]-a[2]||a[0].localeCompare(b[0])),
  din=v=>!v?'–':v>=1e9?`R$ ${(v/1e9).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})} bi`:`R$ ${(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})} mi`,
  lin=(l,m)=>l.map(([k,n,v])=>`<div class="uf"><b>${k}</b><span class="t"><i style="width:${n/m*100}%"></i></span><span>${nf(n)} ${n==1?'aposta':'apostas'} <span class="mut">(${(n/tot*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}%)</span></span><span class="v">${din(v)}</span></div>`).join('');
- const U=ord(Object.values(REG).flatMap(o=>Object.entries(o).map(([k,t])=>[t,...q(k)]))),
+ const U=ord(Object.values(REG).flatMap(o=>Object.entries(o).map(([k,t])=>[t,...q(k),k]))),
  R=ord(Object.entries(REG).map(([t,o])=>[t,...Object.keys(o).reduce((a,k)=>[a[0]+q(k)[0],a[1]+q(k)[1]],[0,0])]));
  $('regioes').innerHTML=lin([...R,['Pela internet',...q('NET')],...(q('?')[0]?[['Sem estado',...q('?')]]:[])],R[0][1]);
  $('ufs').innerHTML=lin(S.uf?U:U.slice(0,7),U[0][1]);$('maisufs').textContent=S.uf?'Ver menos':'Ver mais';
- $('sest').textContent=`${U[0][0]} é o estado com mais apostas ganhadoras da sena: ${nf(U[0][1])}, que somam ${din(U[0][2])}.`;
+ $('sest').textContent=`${U[0][0]} é o estado com mais apostas ganhadoras da sena: ${nf(U[0][1])}, que somam ${din(U[0][2])}. Toque num estado para ver os detalhes.`;
+ mapa(U,M,tot,din);
  $('nest').textContent=`Conta só a sena, porque a fonte não informa o estado de quem ganhou a quina e a quadra. "Pela internet" são as apostas do canal eletrônico da CAIXA, que não têm estado.${q('?')[0]?` "Sem estado" são ${nf(q('?')[0])} apostas em que a fonte não traz o local, quase todas antigas ou da Mega da Virada de 2018.`:''} As porcentagens são sobre as ${nf(tot)} apostas ganhadoras, e os valores são os da época.`;
 }
 const quando=async()=>{try{
@@ -100,6 +111,8 @@ $('mostrar').onclick=()=>{S.n+=10;lista()};
  nums();lista();
 },
 ufs(){
+const escolhe=e=>{const g=e.target.closest('[data-uf]');if(!g)return;S.est=g.dataset.uf;estados();if(e.type=='keydown')e.preventDefault()};
+$('brasil').onclick=escolhe;$('brasil').onkeydown=e=>{if(e.key=='Enter'||e.key==' ')escolhe(e)};
 $('maisufs').onclick=()=>{S.uf=!S.uf;estados()};
  estados();
 }};
