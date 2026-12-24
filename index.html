@@ -49,7 +49,8 @@ h1,h2,.nome,.nums b{letter-spacing:-.015em}
 .mapa .n0{border-color:var(--line)}
 .mapa button[aria-pressed=true]{outline:3px solid var(--link);outline-offset:1px}
 .duas{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:22px}
-.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:36px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:28px;border-top:1px solid var(--line);padding-top:28px}
+#ficha{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2vw,24px)}
 .b{display:grid;grid-template-columns:34px 1fr 92px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;padding:4px 0}
 #mais .b,#menos .b{grid-template-columns:26px 1fr 142px}.b i{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0}.b>span:last-child{text-align:right;white-space:nowrap}
 .alt{background:#10241b}#dezenas{border-top:1px solid var(--line)}
@@ -62,6 +63,7 @@ footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:9px}.ass{line-heigh
 .filtros fieldset{border:0;margin:0;padding:0}.filtros legend{padding:0;margin-bottom:6px}.filtros label,.filtros legend{font-weight:600}.filtros label :is(input,select){display:block;width:100%;margin-top:6px;font-weight:400}
 .data{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px}.data label{font-size:14px;font-weight:400;color:var(--mut)}.data select{padding:0 4px;font-size:16px;color:var(--ink)}.filtros .on{border-color:var(--caneta);box-shadow:inset 0 0 0 1px var(--caneta)}
 button:disabled{opacity:.45;cursor:default}
+@media(min-width:375px) and (max-width:860px),(min-width:1080px){dd{white-space:nowrap;justify-self:end}}
 @media(max-width:860px){.topo .in,.duas,.tres{grid-template-columns:minmax(0,1fr)}.papel{grid-area:auto}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.vol,.mapa{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* as tabelas viram fichas quando a coluna é estreita; os em seguem a fonte de cada bloco, por isso #acertos (12px) aguenta uma coluna menor */
@@ -91,12 +93,12 @@ button:disabled{opacity:.45;cursor:default}
 </div></div></div></header>
 
 <section class="band alt" id="dezenas"><div class="in">
-<h2 id="tfreq">Números quentes e frios</h2>
-<p class="lead mut" id="sfreq"></p>
+<h2>Frequência das dezenas</h2>
+<p class="lead mut" id="sfreq" style="max-width:none"></p>
 <div class="row" id="per" style="margin-top:18px"></div>
 <div class="duas"><div class="mapa" id="mapa"></div><div id="ficha"></div></div>
 <div class="tres"><div><h3>🔥 Mais sorteadas</h3><div id="mais"></div></div><div><h3>🥶 Menos sorteadas</h3><div id="menos"></div></div><div><h3>⏰ Há mais tempo sem sair</h3><div id="atraso"></div></div></div>
-<p class="mut" style="margin-top:22px;max-width:70ch">Cada sorteio é independente. Uma dezena frequente ou atrasada tem a mesma chance das outras no próximo concurso.</p>
+<p class="mut" style="margin-top:22px">Cada sorteio é independente. Uma dezena frequente ou atrasada tem a mesma chance das outras no próximo concurso.</p>
 </div></section>
 
 <section class="band" id="concursos"><div class="in">
@@ -141,8 +143,7 @@ function freq(){
  const N=[...Array(60)].map((_,i)=>i+1),a=N.map(n=>f[n]),mi=Math.min(...a),ma=Math.max(...a),ult=D.at(-1).c;
  const top=[...N].sort((x,y)=>f[y]-f[x]||x-y),low=[...N].sort((x,y)=>f[x]-f[y]||x-y),at=[...N].sort((x,y)=>u[x]-u[y]);
  const lid=N.filter(n=>f[n]==ma);S.num??=top[0];
- $('tfreq').textContent=lid.length==1?`A dezena ${p2(lid[0])} é a que mais saiu: ${nf(ma)} vezes`:`${lid.length>4?lid.length+' dezenas':'As dezenas '+lid.map(p2).join(', ').replace(/, (\d+)$/,' e $1')} lideram, com ${nf(ma)} ${ma==1?'saída':'saídas'} cada`;
- $('sfreq').textContent=`${nf(L.length)} concursos, de ${dt(L[0].d)} a ${dt(L.at(-1).d)}. Em média, cada dezena saiu ${nf(Math.round(L.length)/10)} vezes. Toque numa dezena para ver os detalhes.`;
+ $('sfreq').textContent=(lid.length==1?`A dezena ${p2(lid[0])} é a que mais saiu: ${nf(ma)} vezes`:`${lid.length>4?lid.length+' dezenas':'As dezenas '+lid.map(p2).join(', ').replace(/, (\d+)$/,' e $1')} lideram, com ${nf(ma)} ${ma==1?'saída':'saídas'} cada`)+'. Toque numa dezena para ver os detalhes.';
  $('per').innerHTML=PER.map(([k,n])=>`<button data-p="${k}" aria-pressed="${S.per==k}">${n}</button>`).join('');
  $('mapa').innerHTML=N.map(n=>{const t=ma>mi?Math.min(4,Math.floor((f[n]-mi)/(ma-mi)*5)):0;return`<button class="n${t}" data-n="${n}" aria-pressed="${S.num==n}" aria-label="Dezena ${n}: ${f[n]} vezes" style="background:var(--n${t})"><b>${p2(n)}</b>${nf(f[n])}</button>`}).join('');
  const pc=x=>(x/L.length*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%',vez=x=>`${nf(x)} ${x==1?'vez':'vezes'} <span class="mut">(${pc(x)})</span>`;
