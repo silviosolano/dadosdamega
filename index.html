@@ -6,7 +6,7 @@
 <script>try{const t=localStorage.getItem('ms-tema');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#10241b,#e9f4ee);--mut:light-dark(#4d6258,#a3b8ad);--line:light-dark(#cfdfd6,#294237);--verde:light-dark(#0b6b45,#07402b);--lo:light-dark(#e4f2ea,#173527);--hi:light-dark(#0b6b45,#62dca6);--tlo:light-dark(#10241b,#fff);--thi:light-dark(#fff,#06251a);--bar:light-dark(#16825a,#3fbf89);--caneta:#2342c4;--link:light-dark(#2342c4,#a9b9ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#10241b,#e9f4ee);--mut:light-dark(#4d6258,#a3b8ad);--line:light-dark(#cfdfd6,#294237);--verde:light-dark(#a8dfc1,#07402b);--vt:light-dark(#0b2e20,#fff);--vl:light-dark(#0b2e2066,#ffffff66);--vp:light-dark(#2b5a45,#d5e8de);--lo:light-dark(#e4f2ea,#173527);--hi:light-dark(#0b6b45,#62dca6);--tlo:light-dark(#10241b,#fff);--thi:light-dark(#fff,#06251a);--bar:light-dark(#16825a,#3fbf89);--caneta:#2342c4;--link:light-dark(#2342c4,#a9b9ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
@@ -19,9 +19,9 @@ button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--lin
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.topo{background:var(--verde);color:#fff}.topo :focus-visible{outline-color:#fff}
+.topo{background:var(--verde);color:var(--vt)}.topo :focus-visible{outline-color:var(--vt)}
 .topo .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.nome{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto clamp(20px,2.6vw,34px);padding-bottom:14px;border-bottom:1px solid #ffffff59;font-size:24px;line-height:1.2;font-weight:800}.nome button{font-size:16px;letter-spacing:0;flex:none}.topo button.t,.topo input{background:transparent;border-color:#ffffff80;color:#fff}.topo input::placeholder{color:#d5e8de}
+.nome{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto clamp(20px,2.6vw,34px);padding-bottom:14px;border-bottom:1px solid var(--vl);font-size:24px;line-height:1.2;font-weight:800}.nome button{flex:none;width:44px;padding:0;display:grid;place-items:center}.nome svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.topo button.t,.topo input{background:transparent;border-color:var(--vl);color:var(--vt)}.topo input::placeholder{color:var(--vp);opacity:1}
 .papel{background:#fbfdfb;color:#0b5a3a;border-radius:6px;padding:clamp(14px,2vw,24px);box-shadow:0 18px 0 -8px #0003}
 .papel .cab{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:12px}
 .vol{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
@@ -29,7 +29,7 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .vol button[aria-pressed=true]{color:#fff;background:var(--caneta);border-color:var(--caneta)}
 .papel :focus-visible{outline-color:var(--caneta)}
 #veredito{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;margin-top:22px}
-.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0;border-block:1px solid #ffffff59;padding:14px 0}
+.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0;border-block:1px solid var(--vl);padding:14px 0}
 .placar b{display:block;font-size:34px;line-height:1.1}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-bottom:1px solid var(--line);padding-bottom:28px}
 .nums b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.15}
@@ -51,7 +51,7 @@ footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size
 @media(max-width:520px){.vol,.mapa{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
 </style></head><body>
-<header class="band topo"><div class="nome"><p>Dados da Mega</p><button class="t" id="tema" type="button">Modo escuro</button></div><div class="in">
+<header class="band topo"><div class="nome"><p>Dados da Mega</p><button class="t" id="tema" type="button" aria-label="Mudar para o modo escuro"></button></div><div class="in">
 <div>
 <h1>Seu jogo já saiu na Mega-Sena?</h1>
 <p class="lead" id="intro">Carregando o histórico de concursos…</p>
@@ -165,7 +165,8 @@ const quando=async()=>{try{
 // Sem escolha salva, o portal segue o modo do aparelho.
 const raiz=document.documentElement,sis=matchMedia('(prefers-color-scheme:dark)'),
 escuro=()=>raiz.dataset.theme?raiz.dataset.theme=='dark':sis.matches,
-rotulo=()=>{$('tema').textContent=escuro()?'Modo claro':'Modo escuro'};
+SOL='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',LUA='<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>',
+rotulo=()=>{const e=escuro(),b=$('tema');b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${e?SOL:LUA}</svg>`;b.setAttribute('aria-label',`Mudar para o modo ${e?'claro':'escuro'}`)};
 $('tema').onclick=()=>{const t=escuro()?'light':'dark';raiz.dataset.theme=t;try{localStorage.setItem('ms-tema',t)}catch{}rotulo()};
 sis.onchange=rotulo;rotulo();
 const hot=self.claude?.hot;hot?.snapshot(()=>({...S,dig:$('dig').value}));
