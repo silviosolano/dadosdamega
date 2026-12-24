@@ -5,6 +5,7 @@ Site estático com quatro páginas, que leem `concursos.csv`. Não precisa de se
 - `modelo.html`: topo, menu e rodapé, iguais em todas as páginas
 - `paginas/`: o conteúdo de cada página
 - `estilo.css` e `portal.js`: visual e funcionamento
+- `bandeiras.webp`: as 27 bandeiras em ordem alfabética de sigla (domínio público, Wikimedia Commons, via pacote npm flags-brasil)
 - `montar.py`: junta tudo na pasta `site/`; a lista de páginas fica aqui
 
 A versão antiga, de página única, está no ramo `pagina-unica`.

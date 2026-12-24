@@ -15,7 +15,7 @@ PAGINAS = [
      "Quantas apostas ganharam a sena em cada estado e região do Brasil, e quanto receberam."),
 ]
 ARQUIVOS = ["estilo.css", "portal.js", "concursos.csv", "atualizado.txt", "favicon.ico", "icone-192.png",
-            "icone-iphone.png", "previa.png"]
+            "icone-iphone.png", "previa.png", "bandeiras.webp"]
 
 shutil.rmtree(SITE, ignore_errors=True)
 SITE.mkdir()

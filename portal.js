@@ -61,12 +61,14 @@ function mapa(U,M,tot,din){
  const [nome,n,v,k]=por[S.est],m=M[k];
  $('fichauf').innerHTML=`<h3>${nome}</h3><dl><dt>Região</dt><dd>${Object.keys(REG).find(r=>REG[r][k])}</dd><dt>Apostas ganhadoras</dt><dd>${nf(n)}</dd><dt>Do total do país</dt><dd>${(n/tot*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}%</dd><dt>Posição</dt><dd>${U.filter(x=>x[1]>n).length+1}ª de 27</dd><dt>Total em prêmios</dt><dd>${din(v)}</dd>${m?`<dt>Maior prêmio</dt><dd>${din(m.m.p[0])}, em ${m.m.d.slice(0,4)}</dd><dt>Última vez</dt><dd>${dt(m.u.d)}, concurso ${nf(m.u.c)}</dd>`:''}</dl>${m?'':'<p class="mut">Nenhuma aposta deste estado ganhou a sena até hoje.</p>'}`;
 }
+// Ordem das bandeiras em bandeiras.webp: siglas em ordem alfabética.
+const SIGLAS=Object.values(REG).flatMap(r=>Object.keys(r)).sort();
 function estados(){
  const T={},M={},add=(k,n,v,d)=>{const t=T[k]??=[0,0];t[0]+=n;t[1]+=v;if(d){const m=M[k]??={u:d,m:d};m.u=d;if(d.p[0]>m.m.p[0])m.m=d}},q=k=>T[k]||[0,0];let tot=0;
  D.forEach(d=>{if(!d.g)return;tot+=d.g;let r=d.g;for(const [k,n] of d.u){add(k,n,n*d.p[0],d);r-=n}if(r>0)add('?',r,r*d.p[0])});
  const ord=l=>l.sort((a,b)=>b[1]-a[1]||b[2]-a[2]||a[0].localeCompare(b[0])),
  din=v=>!v?'–':v>=1e9?`R$ ${(v/1e9).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})} bi`:`R$ ${(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})} mi`,
- lin=(l,m)=>l.map(([k,n,v])=>`<div class="uf"><b>${k}</b><span class="t"><i style="width:${n/m*100}%"></i></span><span>${nf(n)} ${n==1?'aposta':'apostas'} <span class="mut">(${(n/tot*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}%)</span></span><span class="v">${din(v)}</span></div>`).join('');
+ lin=(l,m)=>l.map(([k,n,v,uf])=>`<div class="uf"><b>${uf?`<i class="flag" style="--i:${SIGLAS.indexOf(uf)}"></i>`:''}${k}</b><span class="t"><i style="width:${n/m*100}%"></i></span><span>${nf(n)} ${n==1?'aposta':'apostas'} <span class="mut">(${(n/tot*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}%)</span></span><span class="v">${din(v)}</span></div>`).join('');
  const U=ord(Object.values(REG).flatMap(o=>Object.entries(o).map(([k,t])=>[t,...q(k),k]))),
  R=ord(Object.entries(REG).map(([t,o])=>[t,...Object.keys(o).reduce((a,k)=>[a[0]+q(k)[0],a[1]+q(k)[1]],[0,0])]));
  $('regioes').innerHTML=lin([...R,['Pela internet',...q('NET')],...(q('?')[0]?[['Sem estado',...q('?')]]:[])],R[0][1]);
