@@ -7,11 +7,11 @@ SITE = AQUI / "site"
 PAGINAS = [
     ("inicio", "", "Meu jogo já saiu?", "Dados da Mega",
      "Marque suas dezenas e veja se o jogo já saiu na Mega-Sena, comparando com todos os concursos desde 1996."),
-    ("frequencia", "frequencia/", "Frequência das dezenas", "Frequência das dezenas | Dados da Mega",
+    ("frequencia", "frequencia/", "Dezenas", "Frequência das dezenas | Dados da Mega",
      "As dezenas mais e menos sorteadas da Mega-Sena, por período, e há quanto tempo cada uma não sai."),
-    ("concursos", "concursos/", "Todos os concursos", "Todos os concursos | Dados da Mega",
+    ("concursos", "concursos/", "Concursos", "Todos os concursos | Dados da Mega",
      "Todos os concursos da Mega-Sena desde 1996, com busca por número e por data."),
-    ("localidades", "localidades/", "Prêmios por localidade", "Prêmios por localidade | Dados da Mega",
+    ("localidades", "localidades/", "Prêmios por estado", "Prêmios por localidade | Dados da Mega",
      "Quantas apostas ganharam a sena em cada estado e região do Brasil, e quanto receberam."),
 ]
 ARQUIVOS = ["estilo.css", "portal.js", "concursos.csv", "atualizado.txt", "favicon.ico", "icone-192.png",
