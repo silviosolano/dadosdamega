@@ -81,7 +81,7 @@ button:disabled{opacity:.45;cursor:default}
 <p class="lead mut" id="sfreq"></p>
 <div class="row" id="per" style="margin-top:18px"></div>
 <div class="duas"><div class="mapa" id="mapa"></div><div id="ficha"></div></div>
-<div class="tres"><div><h3>Quentes: mais sorteadas</h3><div id="mais"></div></div><div><h3>Frias: menos sorteadas</h3><div id="menos"></div></div><div><h3>Há mais tempo sem sair</h3><div id="atraso"></div></div></div>
+<div class="tres"><div><h3>🔥 Mais sorteadas</h3><div id="mais"></div></div><div><h3>🥶 Menos sorteadas</h3><div id="menos"></div></div><div><h3>⏰ Há mais tempo sem sair</h3><div id="atraso"></div></div></div>
 <p class="mut" style="margin-top:22px;max-width:70ch">Cada sorteio é independente. Uma dezena frequente ou atrasada tem a mesma chance das outras no próximo concurso.</p>
 </div></section>
 
@@ -137,7 +137,7 @@ function freq(){
  $('atraso').innerHTML=bars(at,n=>ult-u[n],x=>nf(x)+(x==1?' conc.':' conc.'));
  const n=S.num,par=Array(61).fill(0);L.filter(d=>d.z.includes(n)).forEach(d=>d.z.forEach(x=>x!=n&&par[x]++));
  const pt=N.filter(x=>par[x]).sort((x,y)=>par[y]-par[x]||x-y).slice(0,3),ud=D.findLast(d=>d.z.includes(n));
- $('ficha').innerHTML=`<h3>Dezena ${p2(n)}</h3><dl><dt>Saídas no período</dt><dd>${nf(f[n])}</dd><dt>Presente em</dt><dd>${nf(Math.round(f[n]/L.length*1000)/10)}% dos concursos</dd><dt>Posição</dt><dd>${a.filter(x=>x>f[n]).length+1}ª de 60</dd><dt>Última vez</dt><dd>${dt(ud.d)}, concurso ${nf(ud.c)}</dd><dt>Concursos sem sair</dt><dd>${nf(ult-ud.c)}</dd></dl><h3>Saiu mais vezes junto com</h3>${pt.map(x=>`<div class="b"><b>${p2(x)}</b><span><i style="width:${par[x]/par[pt[0]]*100}%"></i></span><span>${nf(par[x])} ${par[x]==1?'vez':'vezes'}</span></div>`).join('')||'<p class="mut">Não saiu no período.</p>'}`;
+ $('ficha').innerHTML=`<h3>Dezena ${p2(n)}</h3><dl><dt>Saídas no período</dt><dd>${nf(f[n])}</dd><dt>Presente em</dt><dd>${nf(Math.round(f[n]/L.length*1000)/10)}% dos concursos</dd><dt>Posição</dt><dd>${a.filter(x=>x>f[n]).length+1}ª de 60</dd><dt>Última vez</dt><dd>${dt(ud.d)}, concurso ${nf(ud.c)}</dd><dt>Concursos sem sair</dt><dd>${nf(ult-ud.c)}</dd></dl><h3>🤝 Saiu mais vezes junto com</h3>${pt.map(x=>`<div class="b"><b>${p2(x)}</b><span><i style="width:${par[x]/par[pt[0]]*100}%"></i></span><span>${nf(par[x])} ${par[x]==1?'vez':'vezes'}</span></div>`).join('')||'<p class="mut">Não saiu no período.</p>'}`;
 }
 const CAMPOS=['fc','fd','fm','fa'];
 function lista(){
