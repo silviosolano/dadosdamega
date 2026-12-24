@@ -6,7 +6,7 @@
 <script>try{const t=localStorage.getItem('ms-tema');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#10241b,#e9f4ee);--mut:light-dark(#4d6258,#a3b8ad);--line:light-dark(#cfdfd6,#294237);--topo:light-dark(#dadada,#07402b);--papel:light-dark(#fbfdfb,#10241b);--cel:light-dark(#fff,#173527);--celt:light-dark(#0b5a3a,#dff2e8);--cell:light-dark(#6fae91,#3d6b56);--vt:light-dark(#0b2e20,#fff);--vl:light-dark(#0b2e2066,#ffffff66);--vp:light-dark(#2b5a45,#d5e8de);--lo:light-dark(#e4f2ea,#173527);--hi:light-dark(#0b6b45,#62dca6);--tlo:light-dark(#10241b,#fff);--thi:light-dark(#fff,#06251a);--bar:light-dark(#16825a,#3fbf89);--caneta:#465eff;--link:#465eff}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#10241b,#e9f4ee);--mut:light-dark(#4d6258,#a3b8ad);--line:light-dark(#cfdfd6,#294237);--topo:light-dark(#dadada,#07402b);--papel:light-dark(#fbfdfb,#10241b);--cel:light-dark(#fff,#173527);--celt:light-dark(#0b5a3a,#dff2e8);--cell:light-dark(#6fae91,#3d6b56);--vt:light-dark(#0b2e20,#fff);--vl:light-dark(#0b2e2066,#ffffff66);--lo:light-dark(#e4f2ea,#173527);--hi:light-dark(#0b6b45,#62dca6);--tlo:light-dark(#10241b,#fff);--thi:light-dark(#fff,#06251a);--bar:light-dark(#16825a,#3fbf89);--caneta:#465eff;--link:#465eff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
@@ -21,7 +21,7 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topo{background:var(--topo);color:var(--vt)}.topo :focus-visible{outline-color:var(--vt)}
 .topo .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.nome{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto clamp(20px,2.6vw,34px);padding-bottom:14px;border-bottom:1px solid var(--vl);font-size:24px;line-height:1.2;font-weight:800}.nome button{flex:none;width:44px;padding:0;display:grid;place-items:center}.nome svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.topo button.t,.topo input{background:transparent;border-color:var(--vl);color:var(--vt)}.topo input::placeholder{color:var(--vp);opacity:1}
+.nome{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto clamp(20px,2.6vw,34px);padding-bottom:14px;border-bottom:1px solid var(--vl);font-size:24px;line-height:1.2;font-weight:800}.nome button{flex:none;width:44px;padding:0;display:grid;place-items:center}.nome svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.topo button.t{background:transparent;border-color:var(--vl);color:var(--vt)}
 .papel{background:var(--papel);color:var(--celt);border-radius:6px;padding:clamp(14px,2vw,24px);box-shadow:0 18px 0 -8px #0003}
 .papel .cab{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:12px}
 .vol{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
@@ -29,7 +29,7 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .vol button[aria-pressed=true]{color:#fff;background:var(--caneta);border-color:var(--caneta)}
 .papel .row button{background:var(--cel);border-color:var(--cell)}.papel :focus-visible{outline-color:var(--link)}
 #veredito{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;margin-top:22px}
-.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0;border-block:1px solid var(--vl);padding:14px 0}
+#erro:not(:empty){margin-top:12px}.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0;border-block:1px solid var(--vl);padding:14px 0}
 .placar b{display:block;font-size:34px;line-height:1.1}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-bottom:1px solid var(--line);padding-bottom:28px}
 .nums b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.15}
@@ -57,13 +57,12 @@ footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size
 <p class="lead" id="intro">Carregando o histórico de concursos…</p>
 <div aria-live="polite"><p id="veredito"></p></div>
 <div class="placar" id="placar"></div>
-<form class="row" id="fdig"><input id="dig" inputmode="numeric" autocomplete="off" aria-label="Digite as dezenas" placeholder="Ou digite: 04 15 23 38 42 57" style="flex:1 1 220px"><button class="t">Conferir</button></form>
-<p id="erro" role="alert" style="margin-top:8px"></p>
 </div>
 <div class="papel">
 <div class="cab"><span id="marc"></span><span id="custo"></span></div>
 <div class="vol" id="vol"></div>
 <div class="row" style="margin-top:14px"><button id="limpar">Limpar</button><button id="surpresa">Surpresinha</button><button id="salvar">Salvar jogo</button></div>
+<p id="erro" role="alert"></p>
 </div></div></header>
 
 <section class="band" id="premios"><div class="in">
@@ -153,7 +152,6 @@ $('limpar').onclick=()=>muda([]);
 $('surpresa').onclick=()=>{const s=new Set;while(s.size<6)s.add(1+Math.floor(Math.random()*60));muda([...s])};
 $('salvar').onclick=()=>{if(S.sel.length<6){$('erro').textContent='Marque pelo menos 6 dezenas para salvar.';return}if(!salvos.some(g=>g.join()==S.sel.join()))salvos.push([...S.sel]);gravar('ms-salvos',salvos);jogo()};
 $('salvos').onclick=e=>{const {g,x}=e.target.dataset;if(g)muda([...salvos[g]]);if(x){salvos.splice(x,1);gravar('ms-salvos',salvos);jogo()}};
-$('fdig').onsubmit=e=>{e.preventDefault();const t=$('dig').value.match(/\d+/g)||[],s=[...new Set(t.map(Number))];if(s.length<6||s.length>20||s.some(n=>n<1||n>60)||s.length<t.length){$('erro').textContent='Digite de 6 a 20 dezenas diferentes, de 01 a 60.';return}muda(s)};
 $('per').onclick=e=>{const p=e.target.dataset.p;if(p){S.per=p;freq()}};
 $('mapa').onclick=e=>{const b=e.target.closest('button');if(b){S.num=+b.dataset.n;freq();$('mapa').querySelector(`[data-n="${S.num}"]`).focus({preventScroll:true})}};
 $('busca').oninput=e=>{S.q=e.target.value;S.n=10;lista()};$('filtro').onchange=e=>{S.f=e.target.value;S.n=10;lista()};
@@ -169,7 +167,7 @@ SOL='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.
 rotulo=()=>{const e=escuro(),b=$('tema');b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${e?SOL:LUA}</svg>`;b.setAttribute('aria-label',`Mudar para o modo ${e?'claro':'escuro'}`)};
 $('tema').onclick=()=>{const t=escuro()?'light':'dark';raiz.dataset.theme=t;try{localStorage.setItem('ms-tema',t)}catch{}rotulo()};
 sis.onchange=rotulo;rotulo();
-const hot=self.claude?.hot;hot?.snapshot(()=>({...S,dig:$('dig').value}));
+const hot=self.claude?.hot;hot?.snapshot(()=>({...S}));
 const boot=async ant=>{
  try{
   const r=await fetch('concursos.csv');if(!r.ok)throw 0;
@@ -177,7 +175,7 @@ const boot=async ant=>{
  }catch{$('intro').textContent='Não foi possível carregar o histórico. Recarregue a página.';return}
  const val=g=>Array.isArray(g)&&g.length<=20&&g.every(n=>Number.isInteger(n)&&n>0&&n<61);
  salvos=(ler('ms-salvos')||[]).filter(g=>val(g)&&g.length>5);const j=ler('ms-jogo');
- if(ant?.sel){const{dig,...o}=ant;Object.assign(S,o);$('dig').value=dig||'';$('busca').value=S.q;$('filtro').value=S.f}
+ if(ant?.sel){Object.assign(S,ant);$('busca').value=S.q;$('filtro').value=S.f}
  else if(val(j)&&j.length)S.sel=j;else{S.sel=[...D[0].z];S.ex=true}
  nums();jogo();freq();lista();
 };
