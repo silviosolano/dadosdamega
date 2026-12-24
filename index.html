@@ -45,12 +45,12 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 .dz{font-weight:600;letter-spacing:.02em}.dz mark{background:var(--caneta);color:#fff;border-radius:4px;padding:1px 4px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dd{margin:0;text-align:right;font-weight:600}
 footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:24px}.resp h2,.ass b{font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.015em}.resp h2{margin-bottom:8px}.resp ul{margin:8px 0 0;padding-left:20px}.resp li{padding:4px 0}.ass{font-size:17px;font-weight:600;color:var(--ink)}a{color:#7fe3b4}
-.filtros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);margin-top:22px;background:var(--papel);border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2vw,24px)}
-.campos{display:grid;gap:18px;align-content:start}.filtros fieldset{border:0;margin:0;padding:0}.filtros legend{padding:0;margin-bottom:6px}.filtros label,.filtros legend{font-weight:600}.filtros label :is(input,select){display:block;width:100%;margin-top:6px;font-weight:400}
+.filtros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px clamp(20px,3vw,40px);align-items:end;margin-top:22px;background:var(--papel);border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2vw,24px)}
+.filtros fieldset{border:0;margin:0;padding:0}.filtros legend{padding:0;margin-bottom:6px}.filtros label,.filtros legend{font-weight:600}.filtros label :is(input,select){display:block;width:100%;margin-top:6px;font-weight:400}
 .data{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px}.data label{font-size:14px;font-weight:400;color:var(--mut)}.data select{padding:0 4px;font-size:16px;color:var(--ink)}.filtros .on{border-color:var(--caneta);box-shadow:inset 0 0 0 1px var(--caneta)}
-#fz button{min-height:38px}button:disabled{opacity:.45;cursor:default}
+button:disabled{opacity:.45;cursor:default}
 @media(max-width:860px){.topo .in,.duas,.tres{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.vol,.mapa{grid-template-columns:repeat(6,minmax(0,1fr))}#fz{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}#fz button{font-size:14px}}
+@media(max-width:520px){.vol,.mapa{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
 </style></head><body>
 <header><div class="band marca"><div class="nome">
@@ -89,16 +89,12 @@ footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size
 <h2>Todos os concursos</h2>
 <div class="nums" id="nums" style="margin-top:22px"></div>
 <div class="filtros" role="group" aria-label="Filtrar concursos">
-<div class="campos">
 <label>Número do concurso<input id="fc" inputmode="numeric" autocomplete="off" placeholder="Ex.: 2955"></label>
 <fieldset><legend>Data do sorteio</legend><div class="data"><label>Dia<select id="fd"></select></label><label>Mês<select id="fm"></select></label><label>Ano<select id="fa"></select></label></div></fieldset>
-<label>Tipo de concurso<select id="ft"><option value="">Todos</option><option value="g">Com ganhador da sena</option><option value="a">Acumulados</option><option value="v">Mega da Virada</option></select></label>
 </div>
-<fieldset><legend>Dezenas sorteadas <span class="mut" id="fzn"></span></legend><div class="vol" id="fz"></div></fieldset>
-</div>
-<div class="row" style="margin-top:16px;justify-content:space-between"><p id="qtd" aria-live="polite" style="font-weight:600"></p><button id="flimpar">Limpar filtros</button></div>
+<div class="row" style="margin-top:16px;justify-content:space-between"><p id="qtd" tabindex="-1" aria-live="polite" style="font-weight:600"></p><button id="flimpar">Limpar filtros</button></div>
 <div id="lista"></div>
-<button id="mostrar" style="margin-top:16px">Mostrar mais</button>
+<button id="mostrar" style="margin-top:16px">Ver mais</button>
 </div></section>
 <footer class="band alt"><div class="in"><section class="resp"><h2>Jogue com responsabilidade</h2>
 <p>A venda de bilhetes de loteria a menores de 18 anos é proibida (ECA, art. 81). Se o jogo deixou de ser diversão, procure ajuda:</p>
@@ -110,7 +106,7 @@ rs=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
 dt=s=>s.split('-').reverse().join('/'),
 ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
 comb=n=>{let r=1;for(let i=0;i<6;i++)r=r*(n-i)/(i+1);return Math.round(r)};
-let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',ft:'',fz:[],n:10,ex:false},salvos=[];
+let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',n:5,ex:false},salvos=[];
 const PER=[['0','Toda a história'],['500','Últimos 500'],['100','Últimos 100'],['50','Últimos 50'],['10','Últimos 10'],['v','Mega da Virada']];
 const dz=(a,m=[])=>a.map(x=>m.includes(x)?`<mark>${p2(x)}</mark>`:p2(x)).join(' ');
 const tab=(cab,l)=>`<table class="stack"><thead><tr>${cab.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${l.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${cab[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -144,16 +140,14 @@ function freq(){
  const pt=N.filter(x=>par[x]).sort((x,y)=>par[y]-par[x]||x-y).slice(0,3),ud=D.findLast(d=>d.z.includes(n));
  $('ficha').innerHTML=`<h3>Dezena ${p2(n)}</h3><dl><dt>Saídas no período</dt><dd>${nf(f[n])}</dd><dt>Presente em</dt><dd>${nf(Math.round(f[n]/L.length*1000)/10)}% dos concursos</dd><dt>Posição</dt><dd>${a.filter(x=>x>f[n]).length+1}ª de 60</dd><dt>Última vez</dt><dd>${dt(ud.d)}, concurso ${nf(ud.c)}</dd><dt>Concursos sem sair</dt><dd>${nf(ult-ud.c)}</dd></dl><h3>Saiu mais vezes junto com</h3>${pt.map(x=>`<div class="b"><b>${p2(x)}</b><span><i style="width:${par[x]/par[pt[0]]*100}%"></i></span><span>${nf(par[x])} ${par[x]==1?'vez':'vezes'}</span></div>`).join('')||'<p class="mut">Não saiu no período.</p>'}`;
 }
-const CAMPOS=['fc','fd','fm','fa','ft'];
+const CAMPOS=['fc','fd','fm','fa'];
 function lista(){
- const nc=S.fc.replace(/\D/g,''),z=S.fz,
- R=D.filter(d=>{const [a,m,x]=d.d.split('-').map(Number);return(!nc||d.c==+nc)&&(!S.fd||x==+S.fd)&&(!S.fm||m==+S.fm)&&(!S.fa||a==+S.fa)&&(!S.ft||(S.ft=='g'?d.g>0:S.ft=='a'?!d.g:d.v))&&z.every(n=>d.z.includes(n))}).reverse();
+ const nc=S.fc.replace(/\D/g,''),
+ R=D.filter(d=>{const [a,m,x]=d.d.split('-').map(Number);return(!nc||d.c==+nc)&&(!S.fd||x==+S.fd)&&(!S.fm||m==+S.fm)&&(!S.fa||a==+S.fa)}).reverse();
  CAMPOS.forEach(k=>{$(k).value=S[k];$(k).classList.toggle('on',!!S[k])});
- $('fz').querySelectorAll('button').forEach(b=>{const on=z.includes(+b.dataset.n);b.setAttribute('aria-pressed',on);b.disabled=!on&&z.length>5});
- $('fzn').textContent=z.length?`(${z.length} de 6 ${z.length==1?'marcada':'marcadas'})`:'(marque até 6)';
- $('flimpar').disabled=!z.length&&CAMPOS.every(k=>!S[k]);
+ $('flimpar').disabled=CAMPOS.every(k=>!S[k]);
  $('qtd').textContent=R.length?`${nf(R.length)} ${R.length==1?'concurso':'concursos'}`:'Nenhum concurso com esses filtros.';
- $('lista').innerHTML=R.length?tab(['Concurso','Data','Dezenas','Ganhadores','Prêmio por ganhador'],R.slice(0,S.n).map(d=>[nf(d.c),dt(d.d)+(d.v?' (Virada)':''),`<span class="dz">${dz(d.z,z)}</span>`,d.g?nf(d.g):'Acumulou',d.g?rs(d.p[0]):'–'])):'';
+ $('lista').innerHTML=R.length?tab(['Concurso','Data','Dezenas','Ganhadores','Prêmio por ganhador'],R.slice(0,S.n).map(d=>[nf(d.c),dt(d.d)+(d.v?' (Virada)':''),`<span class="dz">${dz(d.z)}</span>`,d.g?nf(d.g):'Acumulou',d.g?rs(d.p[0]):'–'])):'';
  $('mostrar').hidden=R.length<=S.n;
 }
 function nums(){
@@ -174,11 +168,9 @@ $('mapa').onclick=e=>{const b=e.target.closest('button');if(b){S.num=+b.dataset.
 const op=l=>'<option value="">Todos</option>'+l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
 $('fd').innerHTML=op([...Array(31)].map((_,i)=>[i+1,p2(i+1)]));
 $('fm').innerHTML=op('Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ').map((m,i)=>[i+1,m]));
-$('fz').innerHTML=[...Array(60)].map((_,i)=>`<button data-n="${i+1}" aria-pressed="false">${p2(i+1)}</button>`).join('');
-CAMPOS.forEach(k=>$(k).oninput=e=>{S[k]=e.target.value;S.n=10;lista()});
-$('fz').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;S.fz=S.fz.includes(n)?S.fz.filter(x=>x!=n):[...S.fz,n].sort((a,b)=>a-b);S.n=10;lista()};
-$('flimpar').onclick=()=>{CAMPOS.forEach(k=>S[k]='');S.fz=[];S.n=10;lista();$('fc').focus({preventScroll:true})};
-$('mostrar').onclick=()=>{S.n+=50;lista()};
+CAMPOS.forEach(k=>$(k).oninput=e=>{S[k]=e.target.value;S.n=5;lista()});
+$('flimpar').onclick=()=>{CAMPOS.forEach(k=>S[k]='');S.n=5;lista();$('qtd').focus({preventScroll:true})};
+$('mostrar').onclick=()=>{S.n+=10;lista()};
 const quando=async()=>{try{
  const r=await fetch('atualizado.txt',{cache:'no-cache'}),m=r.ok&&(await r.text()).match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/);
  if(m)$('atualizado').textContent=`Painel atualizado em ${m[3]}/${'jan fev mar abr mai jun jul ago set out nov dez'.split(' ')[m[2]-1]}/${m[1]} às ${m[4]}`;
