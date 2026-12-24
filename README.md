@@ -1,4 +1,4 @@
-# Portal da Mega-Sena
+# Dados da Mega
 
 Site estático: `index.html` lê `concursos.csv`. Não precisa de servidor nem de instalação.
 

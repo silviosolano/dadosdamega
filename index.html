@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Portal da Mega-Sena</title>
-<meta name="claude:search" content="Portal em português com o histórico de concursos da Mega-Sena. A pessoa marca de 6 a 20 dezenas num volante e vê se o jogo já deu sena, quina ou quadra, consulta as dezenas mais e menos sorteadas por período e pesquisa concursos. Visual verde de volante de loteria com marcas de caneta azul. Lottery results dashboard and ticket checker.">
+<title>Dados da Mega</title>
+<meta name="claude:search" content="Dados da Mega, portal em português com o histórico de concursos da Mega-Sena. A pessoa marca de 6 a 20 dezenas num volante e vê se o jogo já deu sena, quina ou quadra, consulta as dezenas mais e menos sorteadas por período e pesquisa concursos. Visual verde de volante de loteria com marcas de caneta azul. Lottery results dashboard and ticket checker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -19,7 +19,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topo{background:var(--verde);color:#fff}.topo :focus-visible{outline-color:#fff}
 .topo .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.topo button.t,.topo input{background:transparent;border-color:#ffffff80;color:#fff}.topo input::placeholder{color:#d5e8de}
+.nome{max-width:1240px;margin:0 auto clamp(20px,2.6vw,34px);padding-bottom:14px;border-bottom:1px solid #ffffff59;font-size:24px;line-height:1.2;font-weight:800}.topo button.t,.topo input{background:transparent;border-color:#ffffff80;color:#fff}.topo input::placeholder{color:#d5e8de}
 .papel{background:#fbfdfb;color:#0b5a3a;border-radius:6px;padding:clamp(14px,2vw,24px);box-shadow:0 18px 0 -8px #0003}
 .papel .cab{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:12px}
 .vol{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
@@ -49,7 +49,7 @@ footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size
 @media(max-width:520px){.vol,.mapa{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
 </style></head><body>
-<header class="band topo"><div class="in">
+<header class="band topo"><p class="nome">Dados da Mega</p><div class="in">
 <div>
 <h1>Seu jogo já saiu na Mega-Sena?</h1>
 <p class="lead" id="intro">Carregando o histórico de concursos…</p>
@@ -90,7 +90,7 @@ footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size
 <footer class="band alt"><div class="in"><section class="resp"><h2>Jogue com responsabilidade</h2>
 <p>A venda de bilhetes de loteria a menores de 18 anos é proibida (ECA, art. 81). Se o jogo deixou de ser diversão, procure ajuda:</p>
 <ul><li><a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/jogo-responsavel">Orientações do governo federal</a> sobre jogo responsável</li><li><a href="https://www.jogadoresanonimos.com.br/">Jogadores Anônimos</a>, grupo de apoio para quem quer parar de jogar</li><li>Ligue <a href="tel:188">188</a> - CVV (Centro de Valorização da Vida), apoio emocional gratuito a qualquer hora.</li></ul></section>
-<p class="ass">Desenvolvido por Silvio Solano Jr. (@silviosolano). Todos os direitos reservados.</p><p id="atualizado"></p><p id="fonte"></p><p>Portal pessoal, sem vínculo com a CAIXA. Confira prêmios sempre no <a href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx">site oficial</a>. Os prêmios são os valores da época, sem correção pela inflação.</p></div></footer>
+<p class="ass">Desenvolvido por Silvio Solano Jr. (@silviosolano). Todos os direitos reservados.</p><p id="atualizado"></p><p id="fonte"></p><p>Dados da Mega é um portal pessoal, sem vínculo com a CAIXA. Confira prêmios sempre no <a href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx">site oficial</a>. Os prêmios são os valores da época, sem correção pela inflação.</p></div></footer>
 <script>{
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0'),nf=n=>n.toLocaleString('pt-BR'),
 rs=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
