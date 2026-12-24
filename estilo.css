@@ -10,7 +10,7 @@ button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--lin
 button[aria-pressed=true]{background:var(--caneta);color:#fff;border-color:var(--caneta)}
 h1,h2,.nome,.nums b{letter-spacing:-.015em}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.topo{background:var(--papel);color:var(--vt)}.marca{background:linear-gradient(to right,#1e855b,#11573b);color:var(--vt);padding-block:clamp(16px,1.9vw,26px)}.nome a{display:flex;align-items:center;gap:.24em;color:inherit;text-decoration:none}.marca :focus-visible{outline-color:var(--vt)}
+.topo{background:var(--papel);color:var(--vt)}.marca{background:linear-gradient(to right,#053d26,#11573b);color:var(--vt);padding-block:clamp(16px,1.9vw,26px)}.nome a{display:flex;align-items:center;gap:.24em;color:inherit;text-decoration:none}.marca :focus-visible{outline-color:var(--vt)}
 .menu{border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}.menu .in{display:flex;flex-wrap:wrap;gap:8px}
 .menu a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px 16px;border-radius:8px;color:var(--ink);font-weight:600;line-height:1.2;text-decoration:none}.menu a:hover{background:var(--papel)}.menu a[aria-current]{background:var(--caneta);color:#fff}.topo :focus-visible{outline-color:var(--vt)}
 .topo .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px clamp(24px,4vw,56px);align-items:start}.papel{grid-column:2;grid-row:1/3}
