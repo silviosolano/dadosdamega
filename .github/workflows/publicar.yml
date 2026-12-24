@@ -3,7 +3,11 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 8 * * *" # 05h de Brasília (o cron usa UTC)
+    # 05h de Brasília (o cron usa UTC). O GitHub pode atrasar ou pular horários cheios,
+    # então a rotina roda às 5h07 e tem duas tentativas de reserva, às 5h37 e às 6h23.
+    - cron: "7 8 * * *"
+    - cron: "37 8 * * *"
+    - cron: "23 9 * * *"
   workflow_dispatch:
 permissions:
   contents: write
