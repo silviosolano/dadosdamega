@@ -52,7 +52,7 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .duas{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:22px}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:36px}
 .b{display:grid;grid-template-columns:34px 1fr 92px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;padding:4px 0}
-.b i{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0}.b span:last-child{text-align:right;white-space:nowrap}
+#mais .b,#menos .b{grid-template-columns:26px 1fr 142px}.b i{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0}.b>span:last-child{text-align:right;white-space:nowrap}
 .alt{background:#10241b}
 table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
@@ -146,12 +146,13 @@ function freq(){
  $('sfreq').textContent=`${nf(L.length)} concursos, de ${dt(L[0].d)} a ${dt(L.at(-1).d)}. Em média, cada dezena saiu ${nf(Math.round(L.length)/10)} vezes. Toque numa dezena para ver os detalhes.`;
  $('per').innerHTML=PER.map(([k,n])=>`<button data-p="${k}" aria-pressed="${S.per==k}">${n}</button>`).join('');
  $('mapa').innerHTML=N.map(n=>{const t=ma>mi?Math.min(4,Math.floor((f[n]-mi)/(ma-mi)*5)):0;return`<button class="n${t}" data-n="${n}" aria-pressed="${S.num==n}" aria-label="Dezena ${n}: ${f[n]} vezes" style="background:var(--n${t})"><b>${p2(n)}</b>${nf(f[n])}</button>`}).join('');
+ const pc=x=>(x/L.length*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%',vez=x=>`${nf(x)} ${x==1?'vez':'vezes'} <span class="mut">(${pc(x)})</span>`;
  const bars=(l,v,t)=>{const m=Math.max(1,...l.map(v));return l.slice(0,8).map(n=>`<div class="b"><b>${p2(n)}</b><span><i style="width:${v(n)/m*100}%"></i></span><span>${t(v(n))}</span></div>`).join('')};
- $('mais').innerHTML=bars(top,n=>f[n],x=>nf(x)+(x==1?' vez':' vezes'));$('menos').innerHTML=bars(low,n=>f[n],x=>nf(x)+(x==1?' vez':' vezes'));
+ $('mais').innerHTML=bars(top,n=>f[n],vez);$('menos').innerHTML=bars(low,n=>f[n],vez);
  $('atraso').innerHTML=bars(at,n=>ult-u[n],x=>nf(x)+(x==1?' conc.':' conc.'));
  const n=S.num,par=Array(61).fill(0);L.filter(d=>d.z.includes(n)).forEach(d=>d.z.forEach(x=>x!=n&&par[x]++));
  const pt=N.filter(x=>par[x]).sort((x,y)=>par[y]-par[x]||x-y).slice(0,3),ud=D.findLast(d=>d.z.includes(n));
- $('ficha').innerHTML=`<h3>Dezena ${p2(n)}</h3><dl><dt>Saídas no período</dt><dd>${nf(f[n])}</dd><dt>Presente em</dt><dd>${nf(Math.round(f[n]/L.length*1000)/10)}% dos concursos</dd><dt>Posição</dt><dd>${a.filter(x=>x>f[n]).length+1}ª de 60</dd><dt>Última vez</dt><dd>${dt(ud.d)}, concurso ${nf(ud.c)}</dd><dt>Concursos sem sair</dt><dd>${nf(ult-ud.c)}</dd></dl><h3>🤝 Saiu mais vezes junto com</h3>${pt.map(x=>`<div class="b"><b>${p2(x)}</b><span><i style="width:${par[x]/par[pt[0]]*100}%"></i></span><span>${nf(par[x])} ${par[x]==1?'vez':'vezes'}</span></div>`).join('')||'<p class="mut">Não saiu no período.</p>'}`;
+ $('ficha').innerHTML=`<h3>Dezena ${p2(n)}</h3><dl><dt>Saídas no período</dt><dd>${nf(f[n])}</dd><dt>Presente em</dt><dd>${pc(f[n])} dos concursos</dd><dt>Posição</dt><dd>${a.filter(x=>x>f[n]).length+1}ª de 60</dd><dt>Última vez</dt><dd>${dt(ud.d)}, concurso ${nf(ud.c)}</dd><dt>Concursos sem sair</dt><dd>${nf(ult-ud.c)}</dd></dl><h3>🤝 Saiu mais vezes junto com</h3>${pt.map(x=>`<div class="b"><b>${p2(x)}</b><span><i style="width:${par[x]/par[pt[0]]*100}%"></i></span><span>${nf(par[x])} ${par[x]==1?'vez':'vezes'}</span></div>`).join('')||'<p class="mut">Não saiu no período.</p>'}`;
 }
 const CAMPOS=['fc','fd','fm','fa'];
 function lista(){
