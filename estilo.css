@@ -34,7 +34,7 @@ h1,h2,.nome,.nums b{letter-spacing:-.015em}
 .ficha{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2vw,24px)}
 .b{display:grid;grid-template-columns:34px 1fr 92px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;padding:4px 0}
 #mais .b,#menos .b{grid-template-columns:26px 1fr 142px}.b i{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0}.b>span:last-child{text-align:right;white-space:nowrap}
-main{flex:1;background:var(--papel)}footer{background:var(--bg);border-top:1px solid var(--line)}
+main{flex:1;background:var(--papel);padding-bottom:clamp(44px,5vw,72px)}footer{background:var(--bg);border-top:1px solid var(--line)}
 #brasil{display:block;width:100%;max-height:640px;-webkit-user-select:none;user-select:none}
 #brasil g{cursor:pointer;outline:none}#brasil rect{fill:transparent}#brasil path{stroke:#4f8069;stroke-width:1.5;stroke-linejoin:round}#brasil g:hover path{stroke:#fff}
 #brasil g:focus-visible path{stroke:#fff;stroke-width:5}#brasil #contorno{fill:none;stroke:var(--caneta);stroke-width:5;pointer-events:none}#fichauf{align-self:start}#brasil .siglas{pointer-events:none}
