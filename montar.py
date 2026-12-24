@@ -11,7 +11,7 @@ PAGINAS = [
      "As dezenas mais e menos sorteadas da Mega-Sena, por período, e há quanto tempo cada uma não sai."),
     ("concursos", "concursos/", "Concursos", "Todos os concursos | Dados da Mega",
      "Todos os concursos da Mega-Sena desde 1996, com busca por número e por data."),
-    ("localidades", "localidades/", "Prêmios por estado", "Prêmios por localidade | Dados da Mega",
+    ("localidades", "localidades/", "Prêmios por estado", "Prêmios por estado | Dados da Mega",
      "Quantas apostas ganharam a sena em cada estado e região do Brasil, e quanto receberam."),
 ]
 ARQUIVOS = ["estilo.css", "portal.js", "concursos.csv", "atualizado.txt", "favicon.ico", "icone-192.png",
