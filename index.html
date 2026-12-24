@@ -142,7 +142,7 @@ function lista(){
 }
 function nums(){
  const g=D.filter(d=>d.g),m=g.reduce((a,b)=>b.p[0]>a.p[0]?b:a),u=D.at(-1),k=new Set(D.map(d=>d.z.join())),r=D.length-k.size;
- $('nums').innerHTML=[[nf(u.c),`último concurso, em ${dt(u.d)}: ${dz(u.z)}`],[nf(Math.round((1-g.length/D.length)*1000)/10)+'%','dos concursos acumularam'],['R$ '+nf(Math.round(m.p[0]/1e5)/10)+' mi',`maior prêmio para um ganhador, no concurso ${nf(m.c)}`],[r?nf(r):'Nenhuma',r==1?'sena repetida na história':'sena repetida na história']].map(([b,t])=>`<div><b>${b}</b><span class="mut">${t}</span></div>`).join('');
+ $('nums').innerHTML=[[nf(u.c),`último concurso, em ${dt(u.d)}:<br><span style="white-space:nowrap">${dz(u.z)}</span>`],[nf(Math.round((1-g.length/D.length)*1000)/10)+'%','dos concursos acumularam'],['R$ '+nf(Math.round(m.p[0]/1e5)/10)+' mi',`maior prêmio para um ganhador, no concurso ${nf(m.c)}`],[r?nf(r):'Nenhuma',r==1?'sena repetida na história':'sena repetida na história']].map(([b,t])=>`<div><b>${b}</b><span class="mut">${t}</span></div>`).join('');
  $('intro').textContent=`Marque suas dezenas no volante. O jogo é comparado com os ${nf(D.length)} concursos realizados desde ${D[0].d.slice(0,4)}.`;
  $('fonte').textContent=`Dados até o concurso ${nf(u.c)}, de ${dt(u.d)}.`;
 }
