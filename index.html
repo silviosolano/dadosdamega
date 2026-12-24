@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Dados da Mega</title>
-<meta name="claude:search" content="Dados da Mega, portal em português com o histórico de concursos da Mega-Sena. A pessoa marca de 6 a 20 dezenas num volante e vê se o jogo já deu sena, quina ou quadra, consulta as dezenas mais e menos sorteadas por período e pesquisa concursos. Visual verde de volante de loteria com marcas de caneta azul. Lottery results dashboard and ticket checker.">
+<meta name="claude:search" content="Dados da Mega, portal em português com o histórico de concursos da Mega-Sena. A pessoa marca de 6 a 20 dezenas num volante e vê se o jogo já deu sena, quina ou quadra, consulta as dezenas mais e menos sorteadas por período e pesquisa concursos. Visual escuro em verde, com dezenas marcadas em azul. Lottery results dashboard and ticket checker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{const t=localStorage.getItem('ms-tema');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#10241b,#e9f4ee);--mut:light-dark(#4d6258,#a3b8ad);--line:light-dark(#cfdfd6,#294237);--topo:light-dark(#dadada,#07402b);--papel:light-dark(#fbfdfb,#10241b);--cel:light-dark(#fff,#173527);--celt:light-dark(#0b5a3a,#dff2e8);--cell:light-dark(#6fae91,#3d6b56);--vt:light-dark(#0b2e20,#fff);--vl:light-dark(#0b2e2066,#ffffff66);--lo:light-dark(#e4f2ea,#173527);--hi:light-dark(#0b6b45,#62dca6);--tlo:light-dark(#10241b,#fff);--thi:light-dark(#fff,#06251a);--bar:light-dark(#16825a,#3fbf89);--caneta:#465eff;--link:#465eff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c1a14;--ink:#e9f4ee;--mut:#a3b8ad;--line:#294237;--topo:#07402b;--papel:#10241b;--cel:#173527;--celt:#dff2e8;--cell:#3d6b56;--vt:#fff;--vl:#ffffff66;--lo:#173527;--hi:#62dca6;--tlo:#fff;--thi:#06251a;--bar:#3fbf89;--caneta:#465eff;--link:#465eff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
@@ -21,7 +19,7 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topo{background:var(--topo);color:var(--vt)}.topo :focus-visible{outline-color:var(--vt)}
 .topo .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.nome{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto clamp(20px,2.6vw,34px);padding-bottom:14px;border-bottom:1px solid var(--vl);font-size:24px;line-height:1.2;font-weight:800}.nome button{flex:none;width:44px;padding:0;display:grid;place-items:center}.nome svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.topo button.t{background:transparent;border-color:var(--vl);color:var(--vt)}
+.nome{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto clamp(20px,2.6vw,34px);padding-bottom:14px;border-bottom:1px solid var(--vl);font-size:24px;line-height:1.2;font-weight:800}
 .papel{background:var(--papel);color:var(--celt);border-radius:6px;padding:clamp(14px,2vw,24px);box-shadow:0 18px 0 -8px #0003}
 .papel .cab{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:12px}
 .vol{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
@@ -40,18 +38,18 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:36px}
 .b{display:grid;grid-template-columns:34px 1fr 92px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;padding:4px 0}
 .b i{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0}.b span:last-child{text-align:right;white-space:nowrap}
-.alt{background:light-dark(#eef6f1,#10241b)}
+.alt{background:#10241b}
 table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
 .dz{font-weight:600;letter-spacing:.02em}.dz mark{background:var(--caneta);color:#fff;border-radius:4px;padding:1px 4px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dd{margin:0;text-align:right;font-weight:600}
-footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:24px}.resp h2,.ass b{font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.015em}.resp h2{margin-bottom:8px}.resp ul{margin:8px 0 0;padding-left:20px}.resp li{padding:4px 0}.ass{font-size:17px;font-weight:600;color:var(--ink)}a{color:light-dark(#465eff,#7fe3b4)}
+footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:24px}.resp h2,.ass b{font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.015em}.resp h2{margin-bottom:8px}.resp ul{margin:8px 0 0;padding-left:20px}.resp li{padding:4px 0}.ass{font-size:17px;font-weight:600;color:var(--ink)}a{color:#7fe3b4}
 #lista:not(:empty){margin-top:0}
 @media(max-width:860px){.topo .in,.duas,.tres{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.vol,.mapa{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
 </style></head><body>
-<header class="band topo"><div class="nome"><p>Dados da Mega</p><button class="t" id="tema" type="button" aria-label="Mudar para o modo escuro"></button></div><div class="in">
+<header class="band topo"><div class="nome"><p>Dados da Mega</p></div><div class="in">
 <div>
 <h1>Seu jogo já saiu na Mega-Sena?</h1>
 <p class="lead" id="intro">Carregando o histórico de concursos…</p>
@@ -160,13 +158,6 @@ const quando=async()=>{try{
  const r=await fetch('atualizado.txt',{cache:'no-cache'}),m=r.ok&&(await r.text()).match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/);
  if(m)$('atualizado').textContent=`Painel atualizado em ${m[3]}/${'jan fev mar abr mai jun jul ago set out nov dez'.split(' ')[m[2]-1]}/${m[1]} às ${m[4]}`;
 }catch{}};quando();
-// Sem escolha salva, o portal segue o modo do aparelho.
-const raiz=document.documentElement,sis=matchMedia('(prefers-color-scheme:dark)'),
-escuro=()=>raiz.dataset.theme?raiz.dataset.theme=='dark':sis.matches,
-SOL='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',LUA='<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>',
-rotulo=()=>{const e=escuro(),b=$('tema');b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${e?SOL:LUA}</svg>`;b.setAttribute('aria-label',`Mudar para o modo ${e?'claro':'escuro'}`)};
-$('tema').onclick=()=>{const t=escuro()?'light':'dark';raiz.dataset.theme=t;try{localStorage.setItem('ms-tema',t)}catch{}rotulo()};
-sis.onchange=rotulo;rotulo();
 const hot=self.claude?.hot;hot?.snapshot(()=>({...S}));
 const boot=async ant=>{
  try{
