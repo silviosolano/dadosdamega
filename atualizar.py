@@ -3,6 +3,8 @@ import csv, datetime, json, pathlib, sys, urllib.request
 
 URL = "https://loteriascaixa-api.herokuapp.com/api/megasena"
 ARQ = pathlib.Path(__file__).with_name("concursos.csv")
+MARCA = ARQ.with_name("atualizado.txt")
+BRASILIA = datetime.timezone(datetime.timedelta(hours=-3))
 
 
 def linha(x):
@@ -32,6 +34,8 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow("concurso data dezenas ganhadores_sena premio_sena premio_quina premio_quadra virada".split())
         w.writerows(linhas)
+    # Horário da última busca que deu certo, mostrado no rodapé.
+    MARCA.write_text(datetime.datetime.now(BRASILIA).isoformat(timespec="minutes") + "\n", encoding="utf-8")
     print(f"{len(linhas)} concursos, até {linhas[-1][1]}")
 
 
