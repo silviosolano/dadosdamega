@@ -53,6 +53,9 @@ h1,h2,.nome,.nums b{letter-spacing:-.015em}
 #ficha{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2vw,24px)}
 .b{display:grid;grid-template-columns:34px 1fr 92px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;padding:4px 0}
 #mais .b,#menos .b{grid-template-columns:26px 1fr 142px}.b i{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0}.b>span:last-child{text-align:right;white-space:nowrap}
+.locais{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:22px}.locais>div{container-type:inline-size}
+.uf{display:grid;grid-template-columns:140px 1fr 158px 90px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;padding:5px 0}.uf i{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0}.uf span{text-align:right;white-space:nowrap}.uf .t{text-align:left}
+@container(max-width:500px){.uf{grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0}.uf .t{grid-area:2/1}.uf .v{grid-area:1/2}}
 .alt{background:#10241b}#dezenas{border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
@@ -64,7 +67,7 @@ footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:9px}.ass{line-heigh
 .data{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px}.data label{font-size:14px;font-weight:400;color:var(--mut)}.data select{padding:0 4px;font-size:16px;color:var(--ink)}.filtros .on{border-color:var(--caneta);box-shadow:inset 0 0 0 1px var(--caneta)}
 button:disabled{opacity:.45;cursor:default}
 @media(min-width:375px) and (max-width:860px),(min-width:1080px){dd{white-space:nowrap;justify-self:end}}
-@media(max-width:860px){.topo .in,.duas,.tres{grid-template-columns:minmax(0,1fr)}.papel{grid-area:auto}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.topo .in,.duas,.tres,.locais{grid-template-columns:minmax(0,1fr)}.papel{grid-area:auto}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.vol,.mapa{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* as tabelas viram fichas quando a coluna é estreita; os em seguem a fonte de cada bloco, por isso #acertos (12px) aguenta uma coluna menor */
 #lista,#acertos{container-type:inline-size}#acertos{font-size:12px}
@@ -112,7 +115,13 @@ button:disabled{opacity:.45;cursor:default}
 <div id="lista"></div>
 <button id="mostrar" style="margin-top:16px">Ver mais</button>
 </div></section>
-<footer class="band alt"><div class="in"><section class="resp"><h2>Jogue com responsabilidade</h2>
+<section class="band alt" id="estados"><div class="in">
+<h2>Prêmios por estado e região</h2>
+<p class="lead mut" id="sest" style="max-width:none"></p>
+<div class="locais"><div><h3>📍 Por região</h3><div id="regioes"></div></div><div><h3>🏆 Por estado</h3><div id="ufs"></div><button id="maisufs" style="margin-top:14px">Ver mais</button></div></div>
+<p class="mut" style="margin-top:22px" id="nest"></p>
+</div></section>
+<footer class="band alt" style="border-top:1px solid var(--line)"><div class="in"><section class="resp"><h2>Jogue com responsabilidade</h2>
 <p>A venda de bilhetes de loteria a menores de 18 anos é proibida (ECA, art. 81). Se o jogo deixou de ser diversão, procure ajuda:</p>
 <ul><li><a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/jogo-responsavel">Orientações do governo federal</a> sobre jogo responsável</li><li><a href="https://www.jogadoresanonimos.com.br/">Jogadores Anônimos</a>, grupo de apoio para quem quer parar de jogar</li><li>Ligue <a href="tel:188">188</a> - CVV (Centro de Valorização da Vida), apoio emocional gratuito a qualquer hora</li></ul></section>
 <p class="ass"><b>Desenvolvido por @silviosolano</b><br>© 2026 Todos os direitos reservados</p><p id="atualizado"></p><p>API utilizada: <a href="https://loteriascaixa-api.herokuapp.com/">loteriascaixa-api</a> (não oficial)</p><p id="fonte"></p><p>Dados da Mega é um portal pessoal, sem vínculo com a CAIXA. Confira prêmios sempre no <a href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx">site oficial</a>. Os prêmios são os valores da época, sem correção pela inflação.</p></div></footer>
@@ -122,7 +131,7 @@ rs=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
 MES='jan fev mar abr mai jun jul ago set out nov dez'.split(' '),dt=s=>{const [a,m,d]=s.split('-');return`${d}/${MES[m-1]}/${a}`},
 ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
 comb=n=>{let r=1;for(let i=0;i<6;i++)r=r*(n-i)/(i+1);return Math.round(r)};
-let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',n:5,na:5},salvos=[];
+let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',n:5,na:5,uf:false},salvos=[];
 const PER=[['0','Toda a história'],['500','Últimos 500'],['100','Últimos 100'],['50','Últimos 50'],['10','Últimos 10'],['v','Mega da Virada']];
 const dz=(a,m=[])=>a.map(x=>m.includes(x)?`<mark>${p2(x)}</mark>`:p2(x)).join(' ');
 const tab=(cab,l)=>`<table class="stack"><thead><tr>${cab.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${l.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${cab[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -170,10 +179,25 @@ function nums(){
  $('intro').textContent=`Marque suas dezenas no volante. O jogo é comparado com os ${nf(D.length)} concursos realizados desde ${D[0].d.slice(0,4)}.`;
  $('fonte').textContent=`Dados até o concurso ${nf(u.c)}, de ${dt(u.d)}.`;
 }
+const REG={Norte:{AC:'Acre',AM:'Amazonas',AP:'Amapá',PA:'Pará',RO:'Rondônia',RR:'Roraima',TO:'Tocantins'},Nordeste:{AL:'Alagoas',BA:'Bahia',CE:'Ceará',MA:'Maranhão',PB:'Paraíba',PE:'Pernambuco',PI:'Piauí',RN:'Rio Grande do Norte',SE:'Sergipe'},'Centro-Oeste':{DF:'Distrito Federal',GO:'Goiás',MS:'Mato Grosso do Sul',MT:'Mato Grosso'},Sudeste:{ES:'Espírito Santo',MG:'Minas Gerais',RJ:'Rio de Janeiro',SP:'São Paulo'},Sul:{PR:'Paraná',RS:'Rio Grande do Sul',SC:'Santa Catarina'}};
+function estados(){
+ const T={},add=(k,n,v)=>{const t=T[k]??=[0,0];t[0]+=n;t[1]+=v},q=k=>T[k]||[0,0];let tot=0;
+ D.forEach(d=>{if(!d.g)return;tot+=d.g;let r=d.g;for(const [k,n] of d.u){add(k,n,n*d.p[0]);r-=n}if(r>0)add('?',r,r*d.p[0])});
+ const ord=l=>l.sort((a,b)=>b[1]-a[1]||b[2]-a[2]||a[0].localeCompare(b[0])),
+ din=v=>!v?'–':v>=1e9?`R$ ${(v/1e9).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})} bi`:`R$ ${(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})} mi`,
+ lin=(l,m)=>l.map(([k,n,v])=>`<div class="uf"><b>${k}</b><span class="t"><i style="width:${n/m*100}%"></i></span><span>${nf(n)} ${n==1?'aposta':'apostas'} <span class="mut">(${(n/tot*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}%)</span></span><span class="v">${din(v)}</span></div>`).join('');
+ const U=ord(Object.values(REG).flatMap(o=>Object.entries(o).map(([k,t])=>[t,...q(k)]))),
+ R=ord(Object.entries(REG).map(([t,o])=>[t,...Object.keys(o).reduce((a,k)=>[a[0]+q(k)[0],a[1]+q(k)[1]],[0,0])]));
+ $('regioes').innerHTML=lin([...R,['Pela internet',...q('NET')],...(q('?')[0]?[['Sem estado',...q('?')]]:[])],R[0][1]);
+ $('ufs').innerHTML=lin(S.uf?U:U.slice(0,7),U[0][1]);$('maisufs').textContent=S.uf?'Ver menos':'Ver mais';
+ $('sest').textContent=`${U[0][0]} é o estado com mais apostas ganhadoras da sena: ${nf(U[0][1])}, que somam ${din(U[0][2])}.`;
+ $('nest').textContent=`Conta só a sena, porque a fonte não informa o estado de quem ganhou a quina e a quadra. "Pela internet" são as apostas do canal eletrônico da CAIXA, que não têm estado.${q('?')[0]?` "Sem estado" são ${nf(q('?')[0])} apostas em que a fonte não traz o local, quase todas antigas ou da Mega da Virada de 2018.`:''} As porcentagens são sobre as ${nf(tot)} apostas ganhadoras, e os valores são os da época.`;
+}
 const muda=s=>{S.sel=s.sort((a,b)=>a-b);S.na=5;$('erro').textContent='';jogo()};
 $('vol').innerHTML=[...Array(60)].map((_,i)=>`<button data-n="${i+1}" aria-pressed="false">${p2(i+1)}</button>`).join('');
 $('vol').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;if(S.sel.includes(n))muda(S.sel.filter(x=>x!=n));else if(S.sel.length<20)muda([...S.sel,n]);else $('erro').textContent='O máximo é 20 dezenas.'};
 $('maisacertos').onclick=()=>{S.na+=10;jogo()};
+$('maisufs').onclick=()=>{S.uf=!S.uf;estados()};
 $('limpar').onclick=()=>muda([]);
 $('surpresa').onclick=()=>{const s=new Set;while(s.size<6)s.add(1+Math.floor(Math.random()*60));muda([...s])};
 $('salvar').onclick=()=>{if(S.sel.length<6){$('erro').textContent='Marque pelo menos 6 dezenas para salvar.';return}if(!salvos.some(g=>g.join()==S.sel.join()))salvos.push([...S.sel]);gravar('ms-salvos',salvos);jogo()};
@@ -194,13 +218,13 @@ const hot=self.claude?.hot;hot?.snapshot(()=>({...S}));
 const boot=async ant=>{
  try{
   const r=await fetch('concursos.csv');if(!r.ok)throw 0;
-  D=(await r.text()).trim().split('\n').slice(1).map(l=>{const a=l.trim().split(',');if(!/^\d{4}-\d\d-\d\d$/.test(a[1]))throw 0;return{c:+a[0],d:a[1],z:a[2].split(' ').map(Number),g:+a[3],p:[+a[4],+a[5],+a[6]],v:a[7]=='1'}});
+  D=(await r.text()).trim().split('\n').slice(1).map(l=>{const a=l.trim().split(',');if(!/^\d{4}-\d\d-\d\d$/.test(a[1]))throw 0;return{c:+a[0],d:a[1],z:a[2].split(' ').map(Number),g:+a[3],p:[+a[4],+a[5],+a[6]],v:a[7]=='1',u:(a[8]||'').split(' ').filter(Boolean).map(x=>{const [k,n]=x.split(':');return[k,+n]})}});
  }catch{$('intro').textContent='Não foi possível carregar o histórico. Recarregue a página.';return}
  const val=g=>Array.isArray(g)&&g.length<=20&&g.every(n=>Number.isInteger(n)&&n>0&&n<61);
  salvos=(ler('ms-salvos')||[]).filter(g=>val(g)&&g.length>5);
  if(ant?.sel)Object.assign(S,ant);
  const a0=+D[0].d.slice(0,4),a1=+D.at(-1).d.slice(0,4);$('fa').innerHTML=op([...Array(a1-a0+1)].map((_,i)=>[a1-i,a1-i]));
- nums();jogo();freq();lista();
+ nums();jogo();freq();lista();estados();
 };
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script></body></html>
