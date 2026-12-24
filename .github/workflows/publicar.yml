@@ -33,7 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Atualiza concursos" concursos.csv atualizado.txt
           git push
-      - run: mkdir site && cp index.html concursos.csv atualizado.txt site/
+      - run: mkdir site && cp index.html concursos.csv atualizado.txt favicon.ico icone-*.png site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
