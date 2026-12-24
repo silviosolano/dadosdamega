@@ -25,10 +25,10 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .vol{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
 .vol button{padding:0;border:1px solid var(--cell);border-radius:4px;background:var(--cel);color:var(--celt);font-variant-numeric:tabular-nums}
 .vol button[aria-pressed=true]{color:#fff;background:var(--caneta);border-color:var(--caneta)}
-.papel .row svg{width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.papel .row button{display:inline-flex;align-items:center;gap:8px;background:var(--cel);border-color:var(--cell)}.papel :focus-visible{outline-color:var(--link)}
+.papel .row svg,#flimpar svg{width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.papel .row button,#flimpar{display:inline-flex;align-items:center;gap:8px}.papel .row button{background:var(--cel);border-color:var(--cell)}.papel :focus-visible{outline-color:var(--link)}
 #veredito{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;margin-top:22px}
 #erro:not(:empty){margin-top:12px}.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0;border-block:1px solid var(--vl);padding:14px 0}
-.placar b{display:block;font-size:34px;line-height:1.1}
+.placar{font-size:14px}.placar b{display:block;font-size:26px;line-height:1.15}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-bottom:1px solid var(--line);padding-bottom:28px}
 .nums b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.15}
 .mapa{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
@@ -90,9 +90,9 @@ button:disabled{opacity:.45;cursor:default}
 <div class="nums" id="nums" style="margin-top:22px"></div>
 <div class="filtros" role="group" aria-label="Filtrar concursos">
 <label>Número do concurso<input id="fc" inputmode="numeric" autocomplete="off" placeholder="Ex.: 2955"></label>
-<fieldset><legend>Data do sorteio</legend><div class="data"><label>Dia<select id="fd"></select></label><label>Mês<select id="fm"></select></label><label>Ano<select id="fa"></select></label></div></fieldset>
+<fieldset><legend>Data do sorteio</legend><div class="data"><label>Ano<select id="fa"></select></label><label>Mês<select id="fm"></select></label><label>Dia<select id="fd"></select></label></div></fieldset>
 </div>
-<div class="row" style="margin-top:16px;justify-content:space-between"><p id="qtd" tabindex="-1" aria-live="polite" style="font-weight:600"></p><button id="flimpar">Limpar filtros</button></div>
+<div class="row" style="margin-top:16px;justify-content:space-between"><p id="qtd" tabindex="-1" aria-live="polite" style="font-weight:600"></p><button id="flimpar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></svg>Limpar filtros</button></div>
 <div id="lista"></div>
 <button id="mostrar" style="margin-top:16px">Ver mais</button>
 </div></section>
@@ -106,7 +106,7 @@ rs=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
 dt=s=>s.split('-').reverse().join('/'),
 ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
 comb=n=>{let r=1;for(let i=0;i<6;i++)r=r*(n-i)/(i+1);return Math.round(r)};
-let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',n:5,ex:false},salvos=[];
+let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',n:5},salvos=[];
 const PER=[['0','Toda a história'],['500','Últimos 500'],['100','Últimos 100'],['50','Últimos 50'],['10','Últimos 10'],['v','Mega da Virada']];
 const dz=(a,m=[])=>a.map(x=>m.includes(x)?`<mark>${p2(x)}</mark>`:p2(x)).join(' ');
 const tab=(cab,l)=>`<table class="stack"><thead><tr>${cab.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${l.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${cab[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -118,10 +118,9 @@ function jogo(){
  const h=D.map(d=>[d,d.z.filter(x=>s.includes(x)).length]).filter(x=>x[1]>=4).sort((a,b)=>b[1]-a[1]||b[0].c-a[0].c);
  const c=k=>h.filter(x=>x[1]==k).length;
  $('placar').innerHTML=[[6,'sena'],[5,'quina'],[4,'quadra']].map(([k,n])=>`<div><b>${ok?nf(c(k)):'–'}</b>${ok&&c(k)!=1?n+'s':n}</div>`).join('');
- $('veredito').textContent=!ok?`Falta marcar ${6-s.length} ${s.length==5?'dezena':'dezenas'}.`:c(6)?`Sim! A sena saiu no concurso ${h.filter(x=>x[1]==6).map(x=>`${nf(x[0].c)}, em ${dt(x[0].d)}`).join(' e ')}.`+(S.ex?' Este é o jogo de exemplo: marque o seu.':''):h.length?`Nunca deu a sena. O mais perto foi ${h[0][1]==5?'uma quina':'uma quadra'}.`:'Nunca deu sena, quina nem quadra.';
+ $('veredito').textContent=!ok?`Falta marcar ${6-s.length} ${s.length==5?'dezena':'dezenas'}.`:c(6)?`Sim! A sena saiu no concurso ${h.filter(x=>x[1]==6).map(x=>`${nf(x[0].c)}, em ${dt(x[0].d)}`).join(' e ')}.`:h.length?`Nunca deu a sena. O mais perto foi ${h[0][1]==5?'uma quina':'uma quadra'}.`:'Nunca deu sena, quina nem quadra.';
  $('acertos').innerHTML=!ok?'<p class="mut" style="margin-top:14px">Marque pelo menos 6 dezenas no volante.</p>':h.length?tab(['Concurso','Data','Dezenas','Acertos','Prêmio por ganhador'],h.slice(0,50).map(([d,k])=>[nf(d.c),dt(d.d),`<span class="dz">${dz(d.z,s)}</span>`,{6:'Sena',5:'Quina',4:'Quadra'}[k],d.p[6-k]?rs(d.p[6-k]):'Sem ganhador'])) + (h.length>50?`<p class="mut" style="margin-top:12px">Mostrando 50 de ${nf(h.length)}.</p>`:''):'<p class="mut" style="margin-top:14px">Nenhum concurso até hoje.</p>';
  $('salvos').innerHTML=salvos.map((g,i)=>`<span class="row" style="gap:0"><button data-g="${i}">${dz(g)}</button><button data-x="${i}" aria-label="Apagar jogo ${dz(g)}">×</button></span>`).join('');
- gravar('ms-jogo',S.ex?null:s);
 }
 function freq(){
  const L=S.per=='0'?D:S.per=='v'?D.filter(d=>d.v):D.slice(-S.per),f=Array(61).fill(0),u=Array(61).fill(0);
@@ -156,9 +155,9 @@ function nums(){
  $('intro').textContent=`Marque suas dezenas no volante. O jogo é comparado com os ${nf(D.length)} concursos realizados desde ${D[0].d.slice(0,4)}.`;
  $('fonte').textContent=`Dados até o concurso ${nf(u.c)}, de ${dt(u.d)}.`;
 }
-const muda=s=>{S.sel=s.sort((a,b)=>a-b);S.ex=false;$('erro').textContent='';jogo()};
+const muda=s=>{S.sel=s.sort((a,b)=>a-b);$('erro').textContent='';jogo()};
 $('vol').innerHTML=[...Array(60)].map((_,i)=>`<button data-n="${i+1}" aria-pressed="false">${p2(i+1)}</button>`).join('');
-$('vol').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;if(S.ex)return muda([n]);if(S.sel.includes(n))muda(S.sel.filter(x=>x!=n));else if(S.sel.length<20)muda([...S.sel,n]);else $('erro').textContent='O máximo é 20 dezenas.'};
+$('vol').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;if(S.sel.includes(n))muda(S.sel.filter(x=>x!=n));else if(S.sel.length<20)muda([...S.sel,n]);else $('erro').textContent='O máximo é 20 dezenas.'};
 $('limpar').onclick=()=>muda([]);
 $('surpresa').onclick=()=>{const s=new Set;while(s.size<6)s.add(1+Math.floor(Math.random()*60));muda([...s])};
 $('salvar').onclick=()=>{if(S.sel.length<6){$('erro').textContent='Marque pelo menos 6 dezenas para salvar.';return}if(!salvos.some(g=>g.join()==S.sel.join()))salvos.push([...S.sel]);gravar('ms-salvos',salvos);jogo()};
@@ -182,9 +181,8 @@ const boot=async ant=>{
   D=(await r.text()).trim().split('\n').slice(1).map(l=>{const a=l.trim().split(',');if(!/^\d{4}-\d\d-\d\d$/.test(a[1]))throw 0;return{c:+a[0],d:a[1],z:a[2].split(' ').map(Number),g:+a[3],p:[+a[4],+a[5],+a[6]],v:a[7]=='1'}});
  }catch{$('intro').textContent='Não foi possível carregar o histórico. Recarregue a página.';return}
  const val=g=>Array.isArray(g)&&g.length<=20&&g.every(n=>Number.isInteger(n)&&n>0&&n<61);
- salvos=(ler('ms-salvos')||[]).filter(g=>val(g)&&g.length>5);const j=ler('ms-jogo');
+ salvos=(ler('ms-salvos')||[]).filter(g=>val(g)&&g.length>5);
  if(ant?.sel)Object.assign(S,ant);
- else if(val(j)&&j.length)S.sel=j;else{S.sel=[...D[0].z];S.ex=true}
  const a0=+D[0].d.slice(0,4),a1=+D.at(-1).d.slice(0,4);$('fa').innerHTML=op([...Array(a1-a0+1)].map((_,i)=>[a1-i,a1-i]));
  nums();jogo();freq();lista();
 };
