@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Portal da Mega-Sena</title>
+<meta name="claude:search" content="Portal em português com o histórico de concursos da Mega-Sena. A pessoa marca de 6 a 20 dezenas num volante e vê se o jogo já deu sena, quina ou quadra, consulta as dezenas mais e menos sorteadas por período e pesquisa concursos. Visual verde de volante de loteria com marcas de caneta azul. Lottery results dashboard and ticket checker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#10241b,#e9f4ee);--mut:light-dark(#4d6258,#a3b8ad);--line:light-dark(#cfdfd6,#294237);--verde:light-dark(#0b6b45,#07402b);--lo:light-dark(#e4f2ea,#173527);--hi:light-dark(#0b6b45,#62dca6);--tlo:light-dark(#10241b,#fff);--thi:light-dark(#fff,#06251a);--bar:light-dark(#16825a,#3fbf89);--caneta:#2342c4;--link:light-dark(#2342c4,#a9b9ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:800}h3{font-size:18px}
+.mut{color:var(--mut)}.lead{max-width:62ch;margin-top:10px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
+button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.topo{background:var(--verde);color:#fff}.topo :focus-visible{outline-color:#fff}
+.topo .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.topo button.t,.topo input{background:transparent;border-color:#ffffff80;color:#fff}.topo input::placeholder{color:#d5e8de}
+.papel{background:#fbfdfb;color:#0b5a3a;border-radius:6px;padding:clamp(14px,2vw,24px);box-shadow:0 18px 0 -8px #0003}
+.papel .cab{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:12px}
+.vol{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.vol button{padding:0;border:1px solid #6fae91;border-radius:4px;background:#fff;color:#0b5a3a;font-variant-numeric:tabular-nums}
+.vol button[aria-pressed=true]{color:#fff;background:var(--caneta);border-color:var(--caneta)}
+.papel :focus-visible{outline-color:var(--caneta)}
+#veredito{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;margin-top:22px}
+.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0;border-block:1px solid #ffffff59;padding:14px 0}
+.placar b{display:block;font-size:34px;line-height:1.1}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-bottom:1px solid var(--line);padding-bottom:28px}
+.nums b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.15}
+.mapa{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.mapa button{border:0;padding:6px 0;border-radius:6px;line-height:1.2;min-height:56px;font-weight:400;font-size:14px}.mapa b{display:block;font-size:17px}
+.mapa button[aria-pressed=true]{outline:3px solid var(--link);outline-offset:1px}
+.duas{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:22px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:36px}
+.b{display:grid;grid-template-columns:34px 1fr 92px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;padding:4px 0}
+.b i{display:block;height:12px;background:var(--bar);border-radius:0 4px 4px 0}.b span:last-child{text-align:right;white-space:nowrap}
+.alt{background:light-dark(#eef6f1,#10241b)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
+.dz{font-weight:600;letter-spacing:.02em}.dz mark{background:var(--caneta);color:#fff;border-radius:4px;padding:1px 4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dd{margin:0;text-align:right;font-weight:600}
+footer{font-size:14px;color:var(--mut)}a{color:var(--link)}
+#lista:not(:empty){margin-top:0}
+@media(max-width:860px){.topo .in,.duas,.tres{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vol,.mapa{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
+</style></head><body>
+<header class="band topo"><div class="in">
+<div>
+<h1>Seu jogo já saiu na Mega-Sena?</h1>
+<p class="lead" id="intro">Carregando o histórico de concursos…</p>
+<div aria-live="polite"><p id="veredito"></p></div>
+<div class="placar" id="placar"></div>
+<form class="row" id="fdig"><input id="dig" inputmode="numeric" autocomplete="off" aria-label="Digite as dezenas" placeholder="Ou digite: 04 15 23 38 42 57" style="flex:1 1 220px"><button class="t">Conferir</button></form>
+<p id="erro" role="alert" style="margin-top:8px"></p>
+</div>
+<div class="papel">
+<div class="cab"><span id="marc"></span><span id="custo"></span></div>
+<div class="vol" id="vol"></div>
+<div class="row" style="margin-top:14px"><button id="limpar" style="background:#fff;border-color:#6fae91">Limpar</button><button id="surpresa" style="background:#fff;border-color:#6fae91">Surpresinha</button><button id="salvar" style="background:#fff;border-color:#6fae91">Salvar jogo</button></div>
+</div></div></header>
+
+<section class="band" id="premios"><div class="in">
+<h2>Concursos em que este jogo faria quadra ou mais</h2>
+<div id="salvos" class="row" style="margin-top:14px"></div>
+<div id="acertos"></div>
+</div></section>
+
+<section class="band alt" id="dezenas"><div class="in">
+<h2 id="tfreq">Números quentes e frios</h2>
+<p class="lead mut" id="sfreq"></p>
+<div class="row" id="per" style="margin-top:18px"></div>
+<div class="duas"><div class="mapa" id="mapa"></div><div id="ficha"></div></div>
+<div class="tres"><div><h3>Quentes: mais sorteadas</h3><div id="mais"></div></div><div><h3>Frias: menos sorteadas</h3><div id="menos"></div></div><div><h3>Há mais tempo sem sair</h3><div id="atraso"></div></div></div>
+<p class="mut" style="margin-top:22px;max-width:70ch">Cada sorteio é independente. Uma dezena frequente ou atrasada tem a mesma chance das outras no próximo concurso.</p>
+</div></section>
+
+<section class="band" id="concursos"><div class="in">
+<h2>Todos os concursos</h2>
+<div class="nums" id="nums" style="margin-top:22px"></div>
+<div class="row" style="margin-top:22px"><input id="busca" aria-label="Buscar concurso" placeholder="Concurso, data (31/12/2020) ou dezenas (04 15)" style="flex:1 1 280px"><select id="filtro" aria-label="Filtrar"><option value="">Todos</option><option value="g">Com ganhador da sena</option><option value="a">Acumulados</option><option value="v">Mega da Virada</option></select></div>
+<p class="mut" id="qtd" style="margin-top:12px"></p>
+<div id="lista"></div>
+<button id="mostrar" style="margin-top:16px">Mostrar mais</button>
+</div></section>
+<footer class="band alt"><div class="in"><p id="fonte"></p><p>Portal pessoal, sem vínculo com a CAIXA. Confira prêmios sempre no <a href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx">site oficial</a>. Os prêmios são os valores da época, sem correção pela inflação.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0'),nf=n=>n.toLocaleString('pt-BR'),
+rs=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
+dt=s=>s.split('-').reverse().join('/'),
+ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+comb=n=>{let r=1;for(let i=0;i<6;i++)r=r*(n-i)/(i+1);return Math.round(r)};
+let D=[],S={sel:[],per:'0',num:null,q:'',f:'',n:10,ex:false},salvos=[];
+const PER=[['0','Toda a história'],['500','Últimos 500'],['100','Últimos 100'],['50','Últimos 50'],['10','Últimos 10'],['v','Mega da Virada']];
+const dz=(a,m=[])=>a.map(x=>m.includes(x)?`<mark>${p2(x)}</mark>`:p2(x)).join(' ');
+const tab=(cab,l)=>`<table class="stack"><thead><tr>${cab.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${l.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${cab[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+function jogo(){
+ const s=S.sel,ok=s.length>=6;
+ $('vol').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',s.includes(+b.dataset.n)));
+ $('marc').textContent=`${s.length} ${s.length==1?'dezena marcada':'dezenas marcadas'}`;
+ $('custo').textContent=ok?`${nf(comb(s.length))} ${s.length==6?'aposta simples':'combinações'}`:'Marque de 6 a 20';
+ const h=D.map(d=>[d,d.z.filter(x=>s.includes(x)).length]).filter(x=>x[1]>=4).sort((a,b)=>b[1]-a[1]||b[0].c-a[0].c);
+ const c=k=>h.filter(x=>x[1]==k).length;
+ $('placar').innerHTML=[[6,'sena'],[5,'quina'],[4,'quadra']].map(([k,n])=>`<div><b>${ok?nf(c(k)):'–'}</b>${ok&&c(k)!=1?n+'s':n}</div>`).join('');
+ $('veredito').textContent=!ok?`Falta marcar ${6-s.length} ${s.length==5?'dezena':'dezenas'}.`:c(6)?`Sim! A sena saiu no concurso ${h.filter(x=>x[1]==6).map(x=>`${nf(x[0].c)}, em ${dt(x[0].d)}`).join(' e ')}.`+(S.ex?' Este é o jogo de exemplo: marque o seu.':''):h.length?`Nunca deu a sena. O mais perto foi ${h[0][1]==5?'uma quina':'uma quadra'}.`:'Nunca deu sena, quina nem quadra.';
+ $('acertos').innerHTML=!ok?'<p class="mut" style="margin-top:14px">Marque pelo menos 6 dezenas no volante.</p>':h.length?tab(['Concurso','Data','Dezenas','Acertos','Prêmio por ganhador'],h.slice(0,50).map(([d,k])=>[nf(d.c),dt(d.d),`<span class="dz">${dz(d.z,s)}</span>`,{6:'Sena',5:'Quina',4:'Quadra'}[k],d.p[6-k]?rs(d.p[6-k]):'Sem ganhador'])) + (h.length>50?`<p class="mut" style="margin-top:12px">Mostrando 50 de ${nf(h.length)}.</p>`:''):'<p class="mut" style="margin-top:14px">Nenhum concurso até hoje.</p>';
+ $('salvos').innerHTML=salvos.map((g,i)=>`<span class="row" style="gap:0"><button data-g="${i}">${dz(g)}</button><button data-x="${i}" aria-label="Apagar jogo ${dz(g)}">×</button></span>`).join('');
+ gravar('ms-jogo',S.ex?null:s);
+}
+function freq(){
+ const L=S.per=='0'?D:S.per=='v'?D.filter(d=>d.v):D.slice(-S.per),f=Array(61).fill(0),u=Array(61).fill(0);
+ L.forEach(d=>d.z.forEach(x=>f[x]++));D.forEach(d=>d.z.forEach(x=>u[x]=d.c));
+ const N=[...Array(60)].map((_,i)=>i+1),a=N.map(n=>f[n]),mi=Math.min(...a),ma=Math.max(...a),ult=D.at(-1).c;
+ const top=[...N].sort((x,y)=>f[y]-f[x]||x-y),low=[...N].sort((x,y)=>f[x]-f[y]||x-y),at=[...N].sort((x,y)=>u[x]-u[y]);
+ const lid=N.filter(n=>f[n]==ma);S.num??=top[0];
+ $('tfreq').textContent=lid.length==1?`A dezena ${p2(lid[0])} é a que mais saiu: ${nf(ma)} vezes`:`${lid.length>4?lid.length+' dezenas':'As dezenas '+lid.map(p2).join(', ').replace(/, (\d+)$/,' e $1')} lideram, com ${nf(ma)} ${ma==1?'saída':'saídas'} cada`;
+ $('sfreq').textContent=`${nf(L.length)} concursos, de ${dt(L[0].d)} a ${dt(L.at(-1).d)}. Em média, cada dezena saiu ${nf(Math.round(L.length)/10)} vezes. Toque numa dezena para ver os detalhes.`;
+ $('per').innerHTML=PER.map(([k,n])=>`<button data-p="${k}" aria-pressed="${S.per==k}">${n}</button>`).join('');
+ $('mapa').innerHTML=N.map(n=>{const t=ma>mi?(f[n]-mi)/(ma-mi)*100:0;return`<button data-n="${n}" aria-pressed="${S.num==n}" aria-label="Dezena ${n}: ${f[n]} vezes" style="background:color-mix(in oklab,var(--hi) ${t.toFixed()}%,var(--lo));color:var(${t>58?'--thi':'--tlo'})"><b>${p2(n)}</b>${nf(f[n])}</button>`}).join('');
+ const bars=(l,v,t)=>{const m=Math.max(1,...l.map(v));return l.slice(0,8).map(n=>`<div class="b"><b>${p2(n)}</b><span><i style="width:${v(n)/m*100}%"></i></span><span>${t(v(n))}</span></div>`).join('')};
+ $('mais').innerHTML=bars(top,n=>f[n],x=>nf(x)+(x==1?' vez':' vezes'));$('menos').innerHTML=bars(low,n=>f[n],x=>nf(x)+(x==1?' vez':' vezes'));
+ $('atraso').innerHTML=bars(at,n=>ult-u[n],x=>nf(x)+(x==1?' conc.':' conc.'));
+ const n=S.num,par=Array(61).fill(0);L.filter(d=>d.z.includes(n)).forEach(d=>d.z.forEach(x=>x!=n&&par[x]++));
+ const pt=N.filter(x=>par[x]).sort((x,y)=>par[y]-par[x]||x-y).slice(0,3),ud=D.findLast(d=>d.z.includes(n));
+ $('ficha').innerHTML=`<h3>Dezena ${p2(n)}</h3><dl><dt>Saídas no período</dt><dd>${nf(f[n])}</dd><dt>Presente em</dt><dd>${nf(Math.round(f[n]/L.length*1000)/10)}% dos concursos</dd><dt>Posição</dt><dd>${a.filter(x=>x>f[n]).length+1}ª de 60</dd><dt>Última vez</dt><dd>${dt(ud.d)}, concurso ${nf(ud.c)}</dd><dt>Concursos sem sair</dt><dd>${nf(ult-ud.c)}</dd></dl><h3>Saiu mais vezes junto com</h3>${pt.map(x=>`<div class="b"><b>${p2(x)}</b><span><i style="width:${par[x]/par[pt[0]]*100}%"></i></span><span>${nf(par[x])} ${par[x]==1?'vez':'vezes'}</span></div>`).join('')||'<p class="mut">Não saiu no período.</p>'}`;
+}
+function lista(){
+ const q=S.q.trim(),t=q.split(/[\s,;-]+/).filter(Boolean),
+ R=D.filter(d=>(S.f==''||(S.f=='g'?d.g>0:S.f=='a'?!d.g:d.v))&&(!q||(q.includes('/')?dt(d.d).includes(q):t.length>1?t.every(x=>d.z.includes(+x)):/^\d{1,2}$/.test(q)?d.z.includes(+q)||d.c==+q:d.c==+q.replace('.','')||d.d.startsWith(q+'-')))).reverse();
+ $('qtd').textContent=R.length?`${nf(R.length)} ${R.length==1?'concurso':'concursos'}`:'Nenhum concurso encontrado.';
+ $('lista').innerHTML=R.length?tab(['Concurso','Data','Dezenas','Ganhadores','Prêmio por ganhador'],R.slice(0,S.n).map(d=>[nf(d.c),dt(d.d)+(d.v?' (Virada)':''),`<span class="dz">${dz(d.z)}</span>`,d.g?nf(d.g):'Acumulou',d.g?rs(d.p[0]):'–'])):'';
+ $('mostrar').hidden=R.length<=S.n;
+}
+function nums(){
+ const g=D.filter(d=>d.g),m=g.reduce((a,b)=>b.p[0]>a.p[0]?b:a),u=D.at(-1),k=new Set(D.map(d=>d.z.join())),r=D.length-k.size;
+ $('nums').innerHTML=[[nf(u.c),`último concurso, em ${dt(u.d)}: ${dz(u.z)}`],[nf(Math.round((1-g.length/D.length)*1000)/10)+'%','dos concursos acumularam'],['R$ '+nf(Math.round(m.p[0]/1e5)/10)+' mi',`maior prêmio para um ganhador, no concurso ${nf(m.c)}`],[r?nf(r):'Nenhuma',r==1?'sena repetida na história':'sena repetida na história']].map(([b,t])=>`<div><b>${b}</b><span class="mut">${t}</span></div>`).join('');
+ $('intro').textContent=`Marque suas dezenas no volante. O jogo é comparado com os ${nf(D.length)} concursos realizados desde ${D[0].d.slice(0,4)}.`;
+ $('fonte').textContent=`Dados até o concurso ${nf(u.c)}, de ${dt(u.d)}.`;
+}
+const muda=s=>{S.sel=s.sort((a,b)=>a-b);S.ex=false;$('erro').textContent='';jogo()};
+$('vol').innerHTML=[...Array(60)].map((_,i)=>`<button data-n="${i+1}" aria-pressed="false">${p2(i+1)}</button>`).join('');
+$('vol').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;if(S.ex)return muda([n]);if(S.sel.includes(n))muda(S.sel.filter(x=>x!=n));else if(S.sel.length<20)muda([...S.sel,n]);else $('erro').textContent='O máximo é 20 dezenas.'};
+$('limpar').onclick=()=>muda([]);
+$('surpresa').onclick=()=>{const s=new Set;while(s.size<6)s.add(1+Math.floor(Math.random()*60));muda([...s])};
+$('salvar').onclick=()=>{if(S.sel.length<6){$('erro').textContent='Marque pelo menos 6 dezenas para salvar.';return}if(!salvos.some(g=>g.join()==S.sel.join()))salvos.push([...S.sel]);gravar('ms-salvos',salvos);jogo()};
+$('salvos').onclick=e=>{const {g,x}=e.target.dataset;if(g)muda([...salvos[g]]);if(x){salvos.splice(x,1);gravar('ms-salvos',salvos);jogo()}};
+$('fdig').onsubmit=e=>{e.preventDefault();const t=$('dig').value.match(/\d+/g)||[],s=[...new Set(t.map(Number))];if(s.length<6||s.length>20||s.some(n=>n<1||n>60)||s.length<t.length){$('erro').textContent='Digite de 6 a 20 dezenas diferentes, de 01 a 60.';return}muda(s)};
+$('per').onclick=e=>{const p=e.target.dataset.p;if(p){S.per=p;freq()}};
+$('mapa').onclick=e=>{const b=e.target.closest('button');if(b){S.num=+b.dataset.n;freq();$('mapa').querySelector(`[data-n="${S.num}"]`).focus({preventScroll:true})}};
+$('busca').oninput=e=>{S.q=e.target.value;S.n=10;lista()};$('filtro').onchange=e=>{S.f=e.target.value;S.n=10;lista()};
+$('mostrar').onclick=()=>{S.n+=50;lista()};
+const hot=self.claude?.hot;hot?.snapshot(()=>({...S,dig:$('dig').value}));
+const boot=async ant=>{
+ try{
+  const r=await fetch('concursos.csv');if(!r.ok)throw 0;
+  D=(await r.text()).trim().split('\n').slice(1).map(l=>{const a=l.trim().split(',');if(!/^\d{4}-\d\d-\d\d$/.test(a[1]))throw 0;return{c:+a[0],d:a[1],z:a[2].split(' ').map(Number),g:+a[3],p:[+a[4],+a[5],+a[6]],v:a[7]=='1'}});
+ }catch{$('intro').textContent='Não foi possível carregar o histórico. Recarregue a página.';return}
+ const val=g=>Array.isArray(g)&&g.length<=20&&g.every(n=>Number.isInteger(n)&&n>0&&n<61);
+ salvos=(ler('ms-salvos')||[]).filter(g=>val(g)&&g.length>5);const j=ler('ms-jogo');
+ if(ant?.sel){const{dig,...o}=ant;Object.assign(S,o);$('dig').value=dig||'';$('busca').value=S.q;$('filtro').value=S.f}
+ else if(val(j)&&j.length)S.sel=j;else{S.sel=[...D[0].z];S.ex=true}
+ nums();jogo();freq();lista();
+};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
