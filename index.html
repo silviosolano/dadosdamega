@@ -25,7 +25,7 @@ h1,h2,.nome,#veredito,.placar b,.nums b{letter-spacing:-.015em}
 .vol{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
 .vol button{padding:0;border:1px solid var(--cell);border-radius:4px;background:var(--cel);color:var(--celt);font-variant-numeric:tabular-nums}
 .vol button[aria-pressed=true]{color:#fff;background:var(--caneta);border-color:var(--caneta)}
-.papel .row button{background:var(--cel);border-color:var(--cell)}.papel :focus-visible{outline-color:var(--link)}
+.papel .row svg{width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.papel .row button{display:inline-flex;align-items:center;gap:8px;background:var(--cel);border-color:var(--cell)}.papel :focus-visible{outline-color:var(--link)}
 #veredito{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;margin-top:22px}
 #erro:not(:empty){margin-top:12px}.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0;border-block:1px solid var(--vl);padding:14px 0}
 .placar b{display:block;font-size:34px;line-height:1.1}
@@ -59,7 +59,7 @@ footer{font-size:14px;color:var(--mut)}footer p+p{margin-top:4px}.resp{font-size
 <div class="papel">
 <div class="cab"><span id="marc"></span><span id="custo"></span></div>
 <div class="vol" id="vol"></div>
-<div class="row" style="margin-top:14px"><button id="limpar"><span aria-hidden="true">🗑️</span> Limpar</button><button id="surpresa"><span aria-hidden="true">🎁</span> Surpresinha</button><button id="salvar"><span aria-hidden="true">💾</span> Salvar jogo</button></div>
+<div class="row" style="margin-top:14px"><button id="limpar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></svg>Limpar</button><button id="surpresa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h17v4.5h-17zM5 12.5h14V21H5zM12 8v13M12 8C9 8 7 7 7 5s3.5-2.5 5 3c1.5-5.5 5-5 5-3s-2 3-5 3"/></svg>Surpresinha</button><button id="salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12.5L20 7.5V20H4zM8 4v5h7V4M7.5 20v-6.5h9V20"/></svg>Salvar jogo</button></div>
 <p id="erro" role="alert"></p>
 </div></div></header>
 
