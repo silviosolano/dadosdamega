@@ -79,10 +79,42 @@ function estados(){
 }
 const quando=async()=>{try{
  const r=await fetch(RAIZ+'atualizado.txt',{cache:'no-cache'}),m=r.ok&&(await r.text()).match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/);
- if(m)$('atualizado').textContent=`Painel atualizado em ${dt(m.slice(1,4).join('-'))} às ${m[4]}`;
+ if(m&&!conferido)$('atualizado').textContent=`Painel atualizado em ${dt(m.slice(1,4).join('-'))} às ${m[4]}`;
 }catch{}};quando();
 if($('vol'))$('vol').innerHTML=[...Array(60)].map((_,i)=>`<button data-n="${i+1}" aria-pressed="false">${p2(i+1)}</button>`).join('');
 // Cada página tem só uma destas partes; o elemento principal diz qual ligar.
+const op=l=>'<option value="">Todos</option>'+l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+// O que cada página desenha com os concursos; roda de novo quando chega concurso novo.
+const DESENHA={
+vol(){$('intro').textContent=`Marque suas dezenas no volante. O jogo é comparado com os ${nf(D.length)} concursos realizados desde ${D[0].d.slice(0,4)}.`;jogo()},
+mapa(){freq()},
+lista(){const a0=+D[0].d.slice(0,4),a1=+D.at(-1).d.slice(0,4);$('fa').innerHTML=op([...Array(a1-a0+1)].map((_,i)=>[a1-i,a1-i]));$('fa').value=S.fa;nums();lista()},
+ufs(){estados()}};
+const fonte=()=>{const u=D.at(-1);$('fonte').textContent=`Dados até o concurso ${nf(u.c)}, de ${dt(u.d)}.`};
+// Concursos que saíram depois do concursos.csv: busca direto na API a cada visita, porque a rotina diária do
+// GitHub pode não rodar. Se a API falhar ou demorar, a página segue com os dados salvos.
+const API='https://loteriascaixa-api.herokuapp.com/api/megasena/';
+const daApi=async n=>{const r=await fetch(API+n,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw 0;return r.json()};
+// Mesmas regras do atualizar.py.
+function concurso(x){
+ const [,dia,mes,ano]=x.data.match(/^(\d\d)\/(\d\d)\/(\d{4})$/),z=x.dezenas.map(Number).sort((a,b)=>a-b),f=[1,2,3].map(i=>x.premiacoes.find(p=>p.faixa==i)),g=f[0].ganhadores,p=f.map(y=>y.valorPremio),t={};
+ if(new Set(z).size!=6||!z.every(n=>Number.isInteger(n)&&n>0&&n<61)||![x.concurso,g].every(Number.isInteger)||!p.every(Number.isFinite))throw 0;
+ for(const l of x.localGanhadores||[]){const uf=(l.uf||'').trim().toUpperCase(),k=Object.values(REG).some(r=>Object.hasOwn(r,uf))?uf:/^CANAL ELETR[OÔ]NICO$/i.test((l.municipio||'').trim())?'NET':'';if(k)t[k]=(t[k]||0)+Number(l.ganhadores)}
+ const u=Object.entries(t).filter(([,n])=>n>0);
+ return{c:x.concurso,d:`${ano}-${mes}-${dia}`,z,g,p,v:+ano>=2009&&['31/12','01/01'].includes(`${dia}/${mes}`),u:u.reduce((s,[,n])=>s+n,0)>g?[]:u};
+}
+let conferido=false;
+async function novos(){
+ try{
+  const ult=await daApi('latest'),de=D.at(-1).c+1,ate=Math.min(ult.concurso,de+59);
+  const l=await Promise.all(Array.from({length:Math.max(0,ate-de+1)},(_,i)=>de+i==ult.concurso?ult:daApi(de+i)));
+  const n=l.map(concurso);if(n.some((d,i)=>d.c!=de+i))return;
+  if(n.length){D.push(...n);fonte();for(const k in DESENHA)if($(k))DESENHA[k]()}
+  conferido=true;
+  const [d,h]=new Date().toLocaleString('sv-SE',{timeZone:'America/Sao_Paulo'}).split(' ');
+  $('atualizado').textContent=`Painel atualizado em ${dt(d)} às ${h.slice(0,5)}`;
+ }catch{}
+}
 const PARTES={
 vol(){
 const muda=s=>{S.sel=s.sort((a,b)=>a-b);S.na=5;$('erro').textContent='';jogo()};
@@ -94,8 +126,7 @@ $('salvar').onclick=()=>{if(S.sel.length<6){$('erro').textContent='Marque pelo m
 $('salvos').onclick=e=>{const {g,x}=e.target.dataset;if(g)muda([...salvos[g]]);if(x){salvos.splice(x,1);gravar('ms-salvos',salvos);jogo()}};
  const val=g=>Array.isArray(g)&&g.length<=20&&g.every(n=>Number.isInteger(n)&&n>0&&n<61);
  salvos=(ler('ms-salvos')||[]).filter(g=>val(g)&&g.length>5);
- $('intro').textContent=`Marque suas dezenas no volante. O jogo é comparado com os ${nf(D.length)} concursos realizados desde ${D[0].d.slice(0,4)}.`;
- jogo();
+ DESENHA.vol();
 },
 mapa(){
 $('per').onclick=e=>{const p=e.target.dataset.p;if(p){S.per=p;freq()}};
@@ -103,14 +134,12 @@ $('mapa').onclick=e=>{const b=e.target.closest('button');if(b){S.num=+b.dataset.
  freq();
 },
 lista(){
-const op=l=>'<option value="">Todos</option>'+l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
 $('fd').innerHTML=op([...Array(31)].map((_,i)=>[i+1,p2(i+1)]));
 $('fm').innerHTML=op('Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ').map((m,i)=>[i+1,m]));
 CAMPOS.forEach(k=>$(k).oninput=e=>{S[k]=e.target.value;S.n=5;lista()});
 $('flimpar').onclick=()=>{CAMPOS.forEach(k=>S[k]='');S.n=5;lista();$('qtd').focus({preventScroll:true})};
 $('mostrar').onclick=()=>{S.n+=10;lista()};
- const a0=+D[0].d.slice(0,4),a1=+D.at(-1).d.slice(0,4);$('fa').innerHTML=op([...Array(a1-a0+1)].map((_,i)=>[a1-i,a1-i]));
- nums();lista();
+ DESENHA.lista();
 },
 ufs(){
 const escolhe=e=>{const g=e.target.closest('[data-uf]');if(!g)return;S.est=g.dataset.uf;estados();if(e.type=='keydown')e.preventDefault()};
@@ -123,6 +152,7 @@ $('maisufs').onclick=()=>{S.uf=!S.uf;estados()};
   const r=await fetch(RAIZ+'concursos.csv');if(!r.ok)throw 0;
   D=(await r.text()).trim().split('\n').slice(1).map(l=>{const a=l.trim().split(',');if(!/^\d{4}-\d\d-\d\d$/.test(a[1]))throw 0;return{c:+a[0],d:a[1],z:a[2].split(' ').map(Number),g:+a[3],p:[+a[4],+a[5],+a[6]],v:a[7]=='1',u:(a[8]||'').split(' ').filter(Boolean).map(x=>{const [k,n]=x.split(':');return[k,+n]})}});
  }catch{$('falha').textContent='Não foi possível carregar o histórico. Recarregue a página.';return}
- const u=D.at(-1);$('fonte').textContent=`Dados até o concurso ${nf(u.c)}, de ${dt(u.d)}.`;
+ fonte();
  for(const k in PARTES)if($(k))PARTES[k]();
+ novos();
 })();

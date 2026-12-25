@@ -16,4 +16,6 @@ A versão antiga, de página única, está no ramo `pagina-unica`.
 - Publicar de graça: repositório público no GitHub, com Settings > Pages > Source em "GitHub Actions".
   O arquivo `.github/workflows/publicar.yml` atualiza os dados e publica todo dia às 05h de Brasília.
 
+Ao abrir, cada página também pergunta à API se há concurso mais novo que o `concursos.csv` e o inclui na hora.
+
 Fonte dos dados: API pública loteriascaixa-api, que reúne os resultados da CAIXA. Portal sem vínculo com a CAIXA.
