@@ -22,7 +22,7 @@ h1,h2,.nome,.nums b{letter-spacing:-.015em}
 .vol button{padding:0;border:1px solid var(--cell);border-radius:4px;background:var(--cel);color:var(--celt);font-variant-numeric:tabular-nums}
 .vol button[aria-pressed=true]{color:#fff;background:var(--caneta);border-color:var(--caneta)}
 .papel .row svg,#flimpar svg{width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.papel .row button,#flimpar{display:inline-flex;align-items:center;gap:8px}.papel .row button{background:var(--cel);border-color:var(--cell)}.papel :focus-visible{outline-color:var(--link)}
-.chance{display:flex;flex-wrap:wrap;gap:0 .35em;font-size:15px;margin-top:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.chance b{color:#7fe3b4;font-weight:800}.chance+.chance{margin-top:2px}
+.chance{display:flex;flex-wrap:wrap;gap:0 .35em;font-size:15px;margin-top:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.chance b{color:#7fe3b4;font-weight:400}.chance+.chance{margin-top:2px}
 #erro:not(:empty){margin-top:12px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-bottom:1px solid var(--line);padding-bottom:28px}
 .nums b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.15}
