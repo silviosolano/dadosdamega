@@ -16,7 +16,7 @@ PAGINAS = [
 ]
 ARQUIVOS = ["estilo.css", "portal.js", "concursos.csv", "atualizado.txt", "favicon.ico", "icone-192.png",
             "icone-iphone.png", "previa.png", "bandeiras.webp",
-            "logo-mega-1.png", "logo-mega-2.png", "logo-mega-3.png"]
+            "trevo-1.png", "trevo-2.png", "trevo-3.png"]
 
 shutil.rmtree(SITE, ignore_errors=True)
 SITE.mkdir()
