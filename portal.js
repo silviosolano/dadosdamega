@@ -4,6 +4,8 @@ MES='jan fev mar abr mai jun jul ago set out nov dez'.split(' '),dt=s=>{const [a
 ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
 comb=n=>{let r=1;for(let i=0;i<6;i++)r=r*(n-i)/(i+1);return Math.round(r)};
 let D=[],S={sel:[],per:'0',num:null,fc:'',fd:'',fm:'',fa:'',n:5,na:5,uf:false,est:null},salvos=[];
+// Preço da aposta simples, de 6 dezenas, no site da CAIXA em 26/12/2026. Vale também para a Mega da Virada.
+const APOSTA=6;
 const RAIZ=document.body.dataset.raiz;
 const PER=[['0','Toda a história'],['500','Últimos 500'],['100','Últimos 100'],['50','Últimos 50'],['10','Últimos 10'],['v','Mega da Virada']];
 const dz=(a,m=[])=>a.map(x=>m.includes(x)?`<mark>${p2(x)}</mark>`:p2(x)).join(' ');
@@ -14,7 +16,7 @@ function jogo(){
  $('marc').textContent=`${s.length} ${s.length==1?'dezena marcada':'dezenas marcadas'}`;
  $('custo').textContent=ok?`${nf(comb(s.length))} ${s.length==6?'aposta simples':'combinações'}`:'Marque de 6 a 20';
  const h=D.map(d=>[d,d.z.filter(x=>s.includes(x)).length]).filter(x=>x[1]>=4).sort((a,b)=>b[1]-a[1]||b[0].c-a[0].c);
- const n=Math.max(6,s.length);$('chancen').textContent=`Chance de sena com ${n} dezenas`;$('chance').textContent=`1 em ${nf(Math.round(comb(60)/comb(n)))}`;
+ const n=Math.max(6,s.length);$('precon').textContent=`Preço com ${n} dezenas`;$('preco').textContent=rs(comb(n)*APOSTA);$('chancen').textContent=`Chance de sena com ${n} dezenas`;$('chance').textContent=`1 em ${nf(Math.round(comb(60)/comb(n)))}`;
  $('aviso').textContent=!ok?`Falta marcar ${6-s.length} ${s.length==5?'dezena':'dezenas'}.`:h.length?'':'Este jogo nunca deu sena, quina nem quadra.';
  $('acertos').innerHTML=ok&&h.length?tab(['Concurso','Data','Dezenas','Acertos','Prêmio'],h.slice(0,S.na).map(([d,k])=>[nf(d.c),dt(d.d),`<span class="dz">${dz(d.z,s)}</span>`,{6:'Sena',5:'Quina',4:'Quadra'}[k],d.p[6-k]?rs(d.p[6-k]):'Sem ganhador'])):'';
  $('maisacertos').hidden=!ok||h.length<=S.na;
