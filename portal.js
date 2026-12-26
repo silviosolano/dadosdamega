@@ -14,6 +14,7 @@ function jogo(){
  $('marc').textContent=`${s.length} ${s.length==1?'dezena marcada':'dezenas marcadas'}`;
  $('custo').textContent=ok?`${nf(comb(s.length))} ${s.length==6?'aposta simples':'combinações'}`:'Marque de 6 a 20';
  const h=D.map(d=>[d,d.z.filter(x=>s.includes(x)).length]).filter(x=>x[1]>=4).sort((a,b)=>b[1]-a[1]||b[0].c-a[0].c);
+ const n=Math.max(6,s.length);$('chancen').textContent=`Chance de sena com ${n} dezenas`;$('chance').textContent=`1 em ${nf(Math.round(comb(60)/comb(n)))}`;
  $('aviso').textContent=!ok?`Falta marcar ${6-s.length} ${s.length==5?'dezena':'dezenas'}.`:h.length?'':'Este jogo nunca deu sena, quina nem quadra.';
  $('acertos').innerHTML=ok&&h.length?tab(['Concurso','Data','Dezenas','Acertos','Prêmio'],h.slice(0,S.na).map(([d,k])=>[nf(d.c),dt(d.d),`<span class="dz">${dz(d.z,s)}</span>`,{6:'Sena',5:'Quina',4:'Quadra'}[k],d.p[6-k]?rs(d.p[6-k]):'Sem ganhador'])):'';
  $('maisacertos').hidden=!ok||h.length<=S.na;
